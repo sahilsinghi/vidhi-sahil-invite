@@ -5,6 +5,7 @@
  *   window.Sound = { init, startMusic, stopMusic, setMuted, isMuted, play }
  *   play(name): seal | paper | pearls | bloom | shimmer | whoosh | tap | page
  *
+ * MUSIC IS CURRENTLY OFF (MUSIC_ENABLED = false below): only the effects play.
  * Music: a calm generative bed in a Raga Yaman flavour (~70 bpm): tanpura drone,
  * santoor phrases (original 16-beat phrases, slowly varied), an occasional
  * bansuri-like lead, a light tabla pulse after ~20 s, and quiet ocean waves.
@@ -17,6 +18,7 @@
 
   var root = typeof window !== 'undefined' ? window : (typeof globalThis !== 'undefined' ? globalThis : this);
   var KEY = 'vws_muted';
+  var MUSIC_ENABLED = false;       // owner: no synthesised music (bed + ocean waves); re-enable only for the licensed track. Sound effects and mute are unaffected.
 
   // ---------------------------------------------------------------- constants
   var BPM = 70;
@@ -569,6 +571,7 @@
 
   // ---------------------------------------------------------------- music control
   function beginMusic(E, offline, seconds) {
+    if (!MUSIC_ENABLED && !offline) return;           // live music off; offline test renders still work
     var c = E.c, t0 = offline ? 0.05 : c.currentTime + 0.2;
     var M = { t0: t0, spb: 60 / BPM, k: 0, q: [], qi: 0, rnd: mulberry32(20261220), stoppers: [], timer: null };
     M.fade = c.createGain(); M.fade.gain.value = 0;
@@ -700,6 +703,7 @@
 
   function startMusic() {
     try {
+      if (!MUSIC_ENABLED) return;                       // no-op while the synthesised music is off
       wantMusic = true;
       if (!E) return;
       resumeCtx();
