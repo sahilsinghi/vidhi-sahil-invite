@@ -1,6 +1,6 @@
 /* The Celebrations: heading block + swipe carousel of four event cards.
    Registers with VWS (sections/_shared/shared.js). All text is real HTML.
-   Native scroll-snap does the swiping; JS only syncs dots, arrows, ARIA, lazy loading and a gentle parallax. */
+   Native scroll-snap does the swiping; JS only syncs arrows, ARIA, lazy loading and a gentle parallax. */
 (function () {
   'use strict';
 
@@ -80,10 +80,6 @@
   }
 
   function mount(el) {
-    var dots = '';
-    EVENTS.forEach(function (e, i) {
-      dots += '<button type="button" class="cel-dot" aria-label="' + esc(e.title) + ', ' + (i + 1) + ' of ' + N + '"><span></span></button>';
-    });
     el.innerHTML =
       '<div class="cel" data-ev="bhaat">' +
         '<div class="cel-seam" aria-hidden="true"></div>' +
@@ -95,16 +91,6 @@
           '<div class="cel-track" tabindex="0">' + EVENTS.map(cardHTML).join('') + '</div>' +
           '<button type="button" class="cel-arrow cel-prev" aria-label="Previous celebration">' + CHEV_L + '</button>' +
           '<button type="button" class="cel-arrow cel-next" aria-label="Next celebration">' + CHEV_R + '</button>' +
-          '<div class="cel-ctl">' +
-            '<div class="cel-dots">' + dots + '</div>' +
-          '</div>' +
-          '<div class="cel-hint">' +
-            '<span class="cel-hint-row" aria-hidden="true">' +
-              '<svg class="cel-hand" viewBox="0 0 32 32" width="30" height="30" focusable="false"><path d="M12 15.5V7.2a1.7 1.7 0 0 1 3.4 0v6.3m0-1.2a1.7 1.7 0 0 1 3.4 0v1.4m0-.7a1.7 1.7 0 0 1 3.3 0v1.4m0-.5a1.6 1.6 0 0 1 3.2.3v6.3c0 4-2.6 7-6.6 7h-1.7c-2.4 0-3.9-.9-5.2-2.7l-4.2-5.7a1.7 1.7 0 0 1 2.6-2.2l2.4 2.4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>' +
-              '<span class="cel-hint-trail"><i></i><i></i><i></i></span>' +
-            '</span>' +
-            '<span class="cel-hint-txt"><span class="cel-t-touch">Swipe to see all four celebrations</span><span class="cel-t-mouse">Swipe or use the arrows to see all four celebrations</span></span>' +
-          '</div>' +
           '<p class="cel-live sr-only" aria-live="polite" aria-atomic="true"></p>' +
         '</div>' +
       '</div>';
@@ -116,12 +102,10 @@
     var track = root.querySelector('.cel-track');
     var cards = [].slice.call(root.querySelectorAll('.cel-card'));
     var imgs = cards.map(function (c) { return c.querySelector('.cel-img'); });
-    var dots = [].slice.call(root.querySelectorAll('.cel-dot'));
     var prev = root.querySelector('.cel-prev');
     var next = root.querySelector('.cel-next');
     var live = root.querySelector('.cel-live');
     var cel = root.querySelector('.cel');
-    var hint = root.querySelector('.cel-hint');
     var slides = [].slice.call(root.querySelectorAll('.cel-slide'));
     var idx = 0, lock = null, lockT = 0, raf = 0, ready = false, started = false;
     var touched = false, peeked = false, animOn = false, inView = false, introDone0 = false;
@@ -188,13 +172,12 @@
       }
     }
 
-    // first real interaction (swipe, arrow, dot, key): the hint and the breathing arrows go away for good
+    // first real interaction (swipe, arrow, key): the breathing arrow and the one-time peek stop for good
     function interacted() {
       if (touched) return;
       touched = true;
       cel.classList.add('cel-touched');
       cel.classList.remove('cel-hinting');
-      if (hint) hint.classList.add('is-gone');
     }
 
     function isRM() {
@@ -223,9 +206,6 @@
         c.classList.toggle('is-active', k === i);
         if (k === i) { c.removeAttribute('inert'); c.removeAttribute('aria-hidden'); }
         else { c.setAttribute('inert', ''); c.setAttribute('aria-hidden', 'true'); }
-      });
-      dots.forEach(function (d, k) {
-        if (k === i) d.setAttribute('aria-current', 'true'); else d.removeAttribute('aria-current');
       });
       var ae = document.activeElement;
       prev.setAttribute('aria-disabled', i === 0 ? 'true' : 'false'); prev.tabIndex = i === 0 ? -1 : 0;
@@ -267,7 +247,6 @@
     }
 
     track.addEventListener('scroll', onScroll, { passive: true });
-    dots.forEach(function (d, k) { d.addEventListener('click', function () { goTo(k); }); });
     prev.addEventListener('click', function () { if (prev.getAttribute('aria-disabled') !== 'true') goTo(idx - 1); });
     next.addEventListener('click', function () { if (next.getAttribute('aria-disabled') !== 'true') goTo(idx + 1); });
     car.addEventListener('keydown', function (e) {
@@ -293,7 +272,7 @@
 
     return {
       open: function () {
-        // called once the opening has finished: start loading, then (once) hint at swiping
+        // called once the opening has finished: start loading, then (once) peek toward card 2
         started = true; loadAround(idx); onScroll();
         var rm = isRM();
         if (!rm) { animOn = true; cel.classList.add('cel-anim'); }
