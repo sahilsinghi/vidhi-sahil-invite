@@ -210,23 +210,25 @@
 }
 #celebrations .cel.cel-anim .cel-card.is-active .cel-inner { transform: none; opacity: 1; }
 
-#celebrations .cel.cel-anim .cel-rise {
-  opacity: 0; transform: translate3d(0, calc(30 * var(--u)), 0);
-  transition: opacity .2s ease, transform .2s ease;
-}
+/* motion is JS-driven (Web Animations API, see section.js): rise lines, picture zoom, Ken Burns, glints, sweep.
+   CSS holds only the final resting state, so nothing depends on CSS transitions firing. */
 #celebrations .cel .cel-w { display: inline-block; }
-#celebrations .cel.cel-anim.in-view .cel-card.is-active .cel-rise {
-  opacity: 1; transform: none;
-  transition: opacity .45s var(--ease) calc(var(--s, 0) * 28ms + 30ms), transform .52s var(--ease) calc(var(--s, 0) * 28ms + 30ms);
+#celebrations .cel-pan, #celebrations .cel-kb { position: absolute; inset: 0; }
+#celebrations .cel-pan { overflow: visible; }
+#celebrations .cel-img { position: absolute; inset: 0; }
+#celebrations .cel-fx { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+#celebrations .cel-glint {
+  position: absolute; width: 12px; height: 12px; opacity: 0; pointer-events: none;
+  clip-path: polygon(50% 0, 60% 38%, 100% 50%, 60% 62%, 50% 100%, 40% 62%, 0 50%, 40% 38%);
+  background: #fff;
 }
-#celebrations .cel.cel-anim .cel-orn.cel-rise { transform: translate3d(0, calc(30 * var(--u)), 0) scale(.7); }
-#celebrations .cel.cel-anim.in-view .cel-card.is-active .cel-orn.cel-rise { transform: none; }
-
-/* image: eases from a slight zoom; then a very slow drift while active and on screen */
-#celebrations .cel.cel-anim .cel-img { scale: 1.1; translate: 0 3%; transition: opacity .5s ease, scale 1s var(--ease), translate 1s var(--ease); }
-#celebrations .cel.cel-anim .cel-card.is-active .cel-img { scale: 1; translate: 0 0; }
-#celebrations .cel.cel-anim.in-view .cel-card.is-active .cel-img { animation: cel-drift 18s ease-in-out 1.1s infinite alternate; }
-@keyframes cel-drift { from { scale: 1; } to { scale: 1.045; } }
+#celebrations .cel-glint.g { background: #f0b83c; }
+#celebrations .cel-sweep {
+  position: absolute; top: -10%; bottom: -10%; left: 0; width: 42%; opacity: 0; pointer-events: none;
+  background: linear-gradient(105deg, rgba(255,255,255,0) 0%, rgba(255,246,220,.55) 50%, rgba(255,255,255,0) 100%);
+}
+html.rm #celebrations .cel-fx { display: none; }
+@media (prefers-reduced-motion: reduce) { #celebrations .cel-fx { display: none; } }
 
 /* reduced motion: no parallax, no nudge, no fades. (JS also skips parallax and smooth scrolling.)
    The hint stays visible but static (hand at rest, dots lit evenly) until the first interaction. */

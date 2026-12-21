@@ -262,7 +262,7 @@
     press:   [0.00, 0.35],   // seal presses in and releases (it stays whole: no crack, no split)
     flap:    [0.90, 2.10],   // the flap lifts with the seal stuck to its tip and folds up and over the top: soft start, gentle settle, a hair of overshoot
     card:    [3.00, 4.40],   // card rises with a long soft ease-out
-    pearls:  [3.80, 5.00],   // a soft spill of pearls over the pocket's lip as the card settles: launch 3.80 to 4.15 from inside the envelope, fall in front of it, each fades out 0.5 to 0.85 s after its launch
+    pearls:  [3.80, 7.55],   // a soft spill of pearls over the pocket's lip as the card settles: launch 3.80 to 4.15 from inside the envelope, fall in front of it to the floor (bottom of the screen), bounce, settle, then fade out together over ~1.6 s (see PFADE)
     hold:    [4.40, 5.00],   // card and monogram rest, readable
     push:    [5.00, 6.50],   // push-in to the hero
     plate:   [5.60, 6.90],   // resort scene fades in (long ease-in-out; the card fades out over a generous overlap, see cardG)
@@ -420,7 +420,36 @@
    * The lip is the V-shaped top edge of env_pocket.webp (design coordinates, measured from the art's alpha). Nothing is ever drawn behind the envelope. */
   var pearls = [], PEARL_FILL = .84, lipPath = null, LIPS = [];
   var PG = { g: 1700, k: .25 };                          // gentle fountain: modest gravity (px/s^2 at 390 wide, scaled), a little air drag
-  var LIFE = [.5, .85];                                  // each pearl fades out between 0.5 s and 0.85 s after its launch
+  var PFADE = { dur: 1.5, stag: .25, gap: .15, end: 7.5 };   // soft fade after the LAST pearl has come to rest: each takes `dur`, starts staggered by up to `stag`; all gone by `end`
+  var PBOUNCE = .36, PSTEP = 1 / 60, CHECK_END = 5.0;     // restitution; track sample step; monogram clearance is checked while the card is up
+  var pFade0 = 5.8;
+  function simTrack(p) {                                 // pre-sampled path: the fountain (closed form) until the floor, then bounces and a short roll
+    var dt = 1 / 240, n = Math.ceil(4.2 / PSTEP), X = new Float32Array(n + 1), Y = new Float32Array(n + 1), tt = 0, landed = false, x, y, vx = 0, vy = 0, rest = -1, nb = 0, k = 0, nextS = 0;
+    var fl = p.fy - p.r, u = p.u, eps = 70 * u;
+    for (var i = 0; i <= n; i++) {
+      var T_ = i * PSTEP;
+      while (tt < T_ - 1e-9) {
+        if (!landed) {
+          tt += dt; var st = pearlPos(p, tt); x = st.x; y = st.y;
+          if (y >= fl && tt > .1) { var s0 = pearlPos(p, tt - dt); vx = (x - s0.x) / dt; vy = (y - s0.y) / dt; y = fl; landed = true; p.tl = p.ts + tt; vy = -PBOUNCE * vy; vx *= .75; nb = 1; }
+        } else {
+          tt += dt; vy += p.g * dt; y += vy * dt; x += vx * dt;
+          if (x < p.r + 4) { x = p.r + 4; vx = Math.abs(vx) * .4; } else if (x > W - p.r - 4) { x = W - p.r - 4; vx = -Math.abs(vx) * .4; }
+          if (y >= fl) { y = fl; if (Math.abs(vy) > eps) { vy = -PBOUNCE * vy; vx *= .75; nb++; } else { vy = 0; } }
+          if (y >= fl - .01 && vy === 0) { vx *= Math.exp(-3.2 * dt); if (Math.abs(vx) < 3 * u) { vx = 0; if (rest < 0) rest = p.ts + tt; } }
+        }
+      }
+      X[i] = x; Y[i] = y;
+    }
+    p.trX = X; p.trY = Y; p.rest = rest < 0 ? p.ts + 4.2 : rest; if (!landed) p.rest = p.ts + 4.2;
+  }
+  function trackAt(p, t) {
+    var f = Math.max(0, (t - p.ts) / PSTEP), i = Math.min(Math.floor(f), p.trX.length - 2), w = Math.min(1, f - i);
+    return { x: p.trX[i] + (p.trX[i + 1] - p.trX[i]) * w, y: p.trY[i] + (p.trY[i + 1] - p.trY[i]) * w };
+  }
+  function pearlAlpha(p, t) {                            // fully opaque until the whole pile has settled, then a gentle staggered fade: never blinks
+    var fs = pFade0 + p.fd; return p.a * (1 - smooth(fs, fs + PFADE.dur, t));
+  }
   var LIP = [[70, 400], [110, 455], [150, 507], [190, 557], [230, 605], [270, 651], [310, 697], [350, 742], [390, 786], [430, 828], [470, 870], [510, 911], [540, 934], [570, 910], [610, 869], [650, 827], [690, 785], [730, 741], [770, 696], [810, 650], [850, 603], [890, 555], [930, 506], [970, 453], [1010, 400]];
   function pearlPos(p, tt) {                             // closed form, no per-frame simulation
     var e = (1 - Math.exp(-PG.k * tt)) / PG.k;
@@ -486,28 +515,30 @@
           var y0 = lipAt(x0) + rad + (5 + 22 * r()) * u;
           // gentle fountain: up and a little outward (more outward toward the corners), then gravity
           var up = (360 + 200 * r()) * u, vx = sgn * (20 + 110 * r()) * u * (.35 + .65 * Math.min(1, Math.abs(dx) / (bw * .42)));
-          var p = { ts: ts, x0: x0, y0: y0, vx: vx, vy: -up, g: PG.g * u, r: rad, d: d, a: alpha, img: 1 + (i2 % 4), tOut: -1 };
+          var p = { u: u, fy: H - G.drift - (10 + 30 * r()) * u, fd: PFADE.stag * r(), ts: ts, x0: x0, y0: y0, vx: vx, vy: -up, g: PG.g * u, r: rad, d: d, a: alpha, img: 1 + (i2 % 4), tOut: -1 };
           var lr0 = lipRange(x0 - rad, x0 + rad); if (y0 - rad <= lr0[1]) continue;        // must start completely hidden
           var good = true, tOut = -1;
-          for (var t = ts; t <= T1; t += 1 / 240) {
-            var st = pearlPos(p, t - ts), lr = lipRange(st.x - rad, st.x + rad);
+          simTrack(p);
+          for (var t = ts; t <= CHECK_END; t += 1 / 120) {
+            var st = trackAt(p, t), lr = lipRange(st.x - rad, st.x + rad);
             if (tOut < 0 && st.y + rad + 1.5 < lr[0]) tOut = t;                             // risen completely above the lip
-            if (st.x < bx0 - .1 * bw || st.x > bx1 + .1 * bw) { good = false; break; }     // stays around the envelope
+            if (st.x < bx0 - .1 * bw || st.x > bx1 + .1 * bw || st.x < p.r || st.x > W - p.r) { good = false; break; }     // stays around the envelope
             var M = monoRect(t); if (rectSD(st.x, st.y, M[0], M[1], M[2], M[3]) < rad + 8 * u) { good = false; break; }   // never over the monogram
           }
           if (good && tOut > 0 && tOut - ts < .45) { p.tOut = tOut; ok = p; }
         }
         if (ok) pearls.push(ok);
       }
+      var lastRest = 0; pearls.forEach(function (p) { lastRest = Math.max(lastRest, p.rest); });
+      pFade0 = Math.min(lastRest + PFADE.gap, PFADE.end - PFADE.dur - PFADE.stag);
     }
   }
   // debug: pearls that are on screen at SECONDS, with their circle (px of the envelope scene), alpha, whether still behind the pocket front (`inside`), and the gap above the lip
   function pearlGeom(tReal) {
     var t = tReal / PACE, out = [];
     if (RM || t < T.pearls[0] || t > T.pearls[1]) return out;
-    var fa = 1 - smooth(T.pearls[1] - .45, T.pearls[1], t);
     pearls.forEach(function (p, id) {
-      if (t < p.ts) return; var st = pearlPos(p, t - p.ts), al = p.a * fa * (1 - smooth(LIFE[0], LIFE[1], t - p.ts));
+      if (t < p.ts) return; var st = trackAt(p, t), al = pearlAlpha(p, t);
       if (st.x < -p.r || st.x > W + p.r || st.y < -p.r || st.y > H + p.r) return;
       out.push({ id: id, x: st.x, y: st.y, r: p.r, a: al, inside: t < p.tOut, gap: lipAt(st.x) - st.y - p.r });
     });
@@ -529,20 +560,21 @@
     if (!wantF) return;
     var d = G.dpr;
     cxF.setTransform(d, 0, 0, d, 0, 0);
-    var fadeAll = 1 - smooth(T.pearls[1] - .45, T.pearls[1], t);      // every pearl leaves together: no stragglers
-    if (wantP && fadeAll > 0 && t >= T.pearls[0]) {
+    var cam = camera(t);                                 // the canvas rides the camera: draw in screen space so the floor stays at the bottom of the screen during the push-in
+    var D = envDrift(t); cxF.setTransform(d / cam.k, 0, 0, d / cam.k, -d * cam.tx / cam.k, d * ((D - cam.ty) / cam.k - D));   // scene -> screen is k*(p + drift) + camera; undo the camera part so a pearl keeps its screen position
+    if (wantP && t >= T.pearls[0]) {
       cxF.imageSmoothingQuality = 'high';
       for (var i = 0; i < pearls.length; i++) {
         var p = pearls[i]; if (t < p.ts) continue;
-        var st = pearlPos(p, t - p.ts);
+        var st = trackAt(p, t);
         if (st.x < -p.r || st.x > W + p.r || st.y < -p.r || st.y > H + p.r) continue;
-        var al = p.a * fadeAll * (1 - smooth(LIFE[0], LIFE[1], t - p.ts)); if (al < .01) continue;
+        var al = pearlAlpha(p, t); if (al < .004) continue;
         var box = p.d / PEARL_FILL, sp = spriteFor(p.img, pearlPx(p));
         if (!sp) continue;
         var inside = t < p.tOut;                           // still partly behind the pocket front: show only what is above its edge
         if (inside) { cxF.save(); cxF.clip(lipPath); }
         else {
-          var st2 = pearlPos(p, t - p.ts + .02), vxs = (st2.x - st.x) / .02, vys = (st2.y - st.y) / .02, spd = Math.sqrt(vxs * vxs + vys * vys);
+          var st2 = trackAt(p, t + .02), vxs = (st2.x - st.x) / .02, vys = (st2.y - st.y) / .02, spd = Math.sqrt(vxs * vxs + vys * vys);
           var sm = smooth(560 * (W / 390), 720 * (W / 390), spd);   // fast pearls: a faint short smear along the velocity, eased in with speed
           if (sm > 0) {
             var len = Math.min(.028 * spd, 1.8 * p.d), ux = vxs / spd, uy = vys / spd;

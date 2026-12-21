@@ -111,26 +111,42 @@
       var cs = getComputedStyle(node);
       return { o: cs.opacity, t: cs.transform === 'none' ? 'translate3d(0,0,0)' : cs.transform };
     }
-    /* Copy: out first (gone by 42%), then the new copy fades in from the opposite side; 550 ms. */
+    /* Copy. Flash-free by construction: every piece of incoming text gets its start state (inline opacity 0) BEFORE its panel becomes visible,
+       and the Web Animations then run with fill:'both'. The outgoing text keeps its end state (opacity 0) until the very task in which its
+       panel is hidden, so neither the new words nor the old ones can show at full opacity between steps. */
     function wordsOf(node){ return [].slice.call(node.querySelectorAll('wd-w, .wd-h i')); }
-    /* the dress-code text writes on word by word, travelling in the direction of the tab change */
-    function copyIn(node, dir){
-      cancelAnims(node); node.style.opacity = ''; node.style.transform = '';
-      var ws = wordsOf(node), n = ws.length, step = Math.min(40, 340 / Math.max(1, n));
+    var PIECES = '.wd-h, .wd-kick, .wd-txt, .wd-sw';
+    function resetCopy(panel){
+      var c = panel.querySelector('.wd-copy');
+      [c].concat([].slice.call(c.querySelectorAll('*'))).forEach(function(n){ cancelAnims(n); n.style.opacity = ''; n.style.transform = ''; });
+    }
+    function hold(n, tf){ n.style.opacity = '0'; if (tf) n.style.transform = tf; }
+    function release(n){ cancelAnims(n); n.style.opacity = ''; n.style.transform = ''; }
+    function wr(node, dir, ws, start, step, dur, dx, dy, sc){
       ws.forEach(function(w, i){
-        cancelAnims(w);
-        var isRule = w.tagName === 'I', from = isRule ? 'translate3d(0,0,0)' : 'translate3d(' + (dir * 22) + 'px,0,0)';
-        run(w, [{ opacity: 0, transform: from }, { opacity: 1, transform: 'translate3d(0,0,0)' }],
-          { duration: 380, delay: 150 + (isRule ? 0 : i * step), easing: EASE, fill: 'both' }, function(){ cancelAnims(w); }, false);
+        var isRule = w.tagName === 'I', from = isRule ? 'translate3d(0,0,0)' : 'translate3d(' + (dir * dx) + 'px,' + dy + 'px,0)' + (sc ? ' scale(' + sc + ')' : '');
+        hold(w, from);
+        run(w, [{ opacity: 0, transform: from }, { opacity: 1, transform: 'translate3d(0,0,0) scale(1)' }],
+          { duration: dur, delay: start + (isRule ? 0 : i * step), easing: EASE, fill: 'both' }, function(){ release(w); });
       });
     }
-    function copyOut(node, dir){
-      var from = snapshot(node);
-      cancelAnims(node);
-      node.style.opacity = from.o; node.style.transform = from.t;
-      var to = 'translate3d(' + (-dir * TSHIFT) + '%,0,0)';
-      run(node, [{ opacity: from.o, transform: from.t, offset: 0, easing: 'cubic-bezier(.4,0,.8,.6)' }, { opacity: 0, transform: to, offset: .42 }, { opacity: 0, transform: to, offset: 1 }],
-        { duration: TDUR, easing: 'linear', fill: 'both' }, function(){ cancelAnims(node); node.style.opacity = ''; node.style.transform = ''; });
+    /* incoming (call BEFORE the panel is made visible): heading writes on, then the sub-line, then the description */
+    function copyIn(panel, dir){
+      resetCopy(panel);
+      var c = panel.querySelector('.wd-copy');
+      wr(c, dir, [].slice.call(c.querySelectorAll('.wd-h wd-w, .wd-h i')), 120, 70, 600, 30, 16, .94);
+      wr(c, dir, [].slice.call(c.querySelectorAll('.wd-kick wd-w')), 300, 45, 420, 26, 10);
+      wr(c, dir, [].slice.call(c.querySelectorAll('.wd-txt wd-w')), 360, 16, 400, 22, 10);
+    }
+    /* outgoing: heading, sub-line, lines and swatches slide 40px against the travel and fade, 250 ms, lightly staggered */
+    function copyOut(panel, dir){
+      var c = panel.querySelector('.wd-copy'), els = [].slice.call(c.querySelectorAll(PIECES));
+      els.forEach(function(n, i){
+        var from = snapshot(n), to = 'translate3d(' + (-dir * 40) + 'px,0,0)';
+        cancelAnims(n); n.style.opacity = from.o; n.style.transform = from.t;
+        run(n, [{ opacity: from.o, transform: from.t }, { opacity: 0, transform: to }],
+          { duration: 250, delay: i * 30, easing: 'cubic-bezier(.4,0,.8,.6)', fill: 'both' });
+      });
     }
     /* The picture: the new scene is revealed over the still-opaque old one behind a feathered edge (30% of the width) that travels
        right to left going forward and left to right going back. A clipping wrapper with a STATIC mask gradient moves by +v px while the
@@ -159,13 +175,13 @@
       run(clip, [{ opacity: 0 }, { opacity: 1 }], { duration: FADE, easing: 'cubic-bezier(.4,0,.2,1)', fill: 'both' });
       return function(){ cancelAnims(clip); };
     }
-    function pop(panel, delay, dir){
+    function pop(panel, delay, dir, track){
       var items = [].slice.call(panel.querySelectorAll('.wd-sw b')), dx = (dir || 0) * 55;
       items.forEach(function(b, i){
-        cancelAnims(b);
+        cancelAnims(b); b.style.opacity = '0';
         run(b, [{ opacity: 0, transform: 'translate3d(' + dx + '%,' + (dir ? 0 : 35) + '%,0) scale(.55)' }, { opacity: 1, transform: 'translate3d(0,0,0) scale(1)' }],
-          { duration: 380, delay: (delay || 0) + i * 55, easing: 'cubic-bezier(.34,1.5,.64,1)', fill: 'both' },
-          function(){ cancelAnims(b); b.style.opacity = ''; b.style.transform = ''; }, false);
+          { duration: 380, delay: (delay || 0) + i * 45, easing: 'cubic-bezier(.34,1.7,.64,1)', fill: 'both' },
+          function(){ cancelAnims(b); b.style.opacity = ''; b.style.transform = ''; }, track);
       });
     }
     function bounceShell(tab){
@@ -190,6 +206,8 @@
       if (to === from){ busy = false; return; }
       var dir = to > from ? 1 : -1, pOut = panels[from], pIn = panels[to];
       panels.forEach(function(p, k){ if (k !== to && k !== from){ p.classList.remove('is-on', 'is-leaving'); p.setAttribute('inert', ''); } });
+      var pre = !rm;
+      if (pre){ active = []; copyIn(pIn, dir); pop(pIn, 460, dir, true); }   /* start states are set before the panel becomes visible */
       pOut.classList.remove('is-on'); pOut.setAttribute('inert', '');
       pIn.classList.add('is-on'); pIn.classList.remove('is-leaving'); pIn.removeAttribute('inert');
       el.classList.remove('pre-pop', 'pre-entH', 'pre-entA', 'pre-entB');
@@ -198,13 +216,10 @@
       if (rm){ pOut.classList.remove('is-leaving'); busy = false; return; }
       pOut.classList.add('is-leaving');
       pIn.style.zIndex = ++zTop; pOut.style.zIndex = zTop - 1;
-      active = [];
-      copyIn(pIn.querySelector('.wd-copy'), dir);
-      copyOut(pOut.querySelector('.wd-copy'), dir);
+      copyOut(pOut, dir);
       var undo = FX === 'fade' ? fadeArt(pIn) : sweepArt(pIn, dir);
-      pop(pIn, 420, dir);
       Promise.all(active.map(function(a){ return a.finished.catch(function(){}); })).then(function(){
-        undo(); pOut.classList.remove('is-leaving'); active = []; busy = false;
+        undo(); pOut.classList.remove('is-leaving'); resetCopy(pOut); active = []; busy = false;
         if (cur !== shown) go();                     /* at most one follow-up: straight to the latest tab */
       });
     }

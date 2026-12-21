@@ -48,6 +48,14 @@
   function words(txt, c) {
     return esc(txt).split(' ').map(function (w) { return '<span class="cel-rise cel-w" style="--s:' + (c.n++) + '">' + w + '</span>'; }).join(' ');
   }
+  function glintsHTML() {
+    var h = '';
+    for (var g = 0; g < 16; g++) {
+      var sz = 10 + Math.random() * 12;
+      h += '<i class="cel-glint' + (g % 3 ? ' g' : '') + '" style="left:' + (3 + Math.random() * 92).toFixed(1) + '%;top:' + (2 + Math.random() * 58).toFixed(1) + '%;width:' + sz.toFixed(1) + 'px;height:' + sz.toFixed(1) + 'px"></i>';
+    }
+    return h;
+  }
   function cardHTML(e, i) {
     var c = { n: 0 };
     var sDate = c.n++;
@@ -57,7 +65,7 @@
     return '' +
       '<article class="cel-card" data-ev="' + e.id + '" data-charm="' + e.id + '" role="group" aria-roledescription="slide" aria-label="' + (i + 1) + ' of ' + N + ': ' + esc(e.title) + '">' +
         '<div class="cel-slide"><div class="cel-inner">' +
-        '<div class="cel-art"><img class="cel-img" alt="" width="1080" height="1280" decoding="async" data-src="' + BASE + 'assets/ev_' + e.id + '.webp"></div>' +
+        '<div class="cel-art"><div class="cel-pan"><div class="cel-kb"><img class="cel-img" alt="" width="1080" height="1280" decoding="async" data-src="' + BASE + 'assets/ev_' + e.id + '.webp"></div></div><div class="cel-fx" aria-hidden="true">' + glintsHTML() + '<i class="cel-sweep"></i></div></div>' +
         '<div class="cel-body">' +
           '<p class="cel-date cel-rise" style="--s:' + sDate + '"><span class="cel-mon">' + e.mon + '</span><span class="cel-bar" aria-hidden="true"></span><span class="cel-day">' + e.day + '</span><span class="cel-bar" aria-hidden="true"></span><span class="cel-dow">' + e.dow + '</span></p>' +
           '<h3 class="cel-title" data-todo="event-title-font">' + tTitle + '</h3>' +
@@ -117,7 +125,63 @@
     var hint = root.querySelector('.cel-hint');
     var slides = [].slice.call(root.querySelectorAll('.cel-slide'));
     var idx = 0, lock = null, lockT = 0, raf = 0, ready = false, started = false;
-    var touched = false, peeked = false, animOn = false;
+    var touched = false, peeked = false, animOn = false, inView = false, introDone0 = false;
+    var life = [], outA = [];
+    var canAnim = !!(document.documentElement.animate);
+    function q(k, s) { return cards[k].querySelector(s); }
+
+    // always-on life for the active card only: Ken Burns, twinkling glints, a light sweep. Created once per card, paused when idle.
+    function buildLife(k) {
+      var L = [];
+      L.push(q(k, '.cel-kb').animate([
+        { transform: 'scale(1) translate3d(0,0,0)' },
+        { transform: 'scale(1.10) translate3d(-3%,-2%,0)' }
+      ], { duration: 10000, iterations: Infinity, direction: 'alternate', easing: 'ease-in-out' }));
+      [].slice.call(cards[k].querySelectorAll('.cel-glint')).forEach(function (g) {
+        var d = 1500 + Math.random() * 1800;
+        L.push(g.animate([
+          { opacity: 0, transform: 'scale(.2) rotate(0deg)' },
+          { opacity: 1, transform: 'scale(1.15) rotate(45deg)', offset: .5 },
+          { opacity: 0, transform: 'scale(.2) rotate(90deg)' }
+        ], { duration: d, delay: Math.random() * 2500, endDelay: Math.random() * 1500, iterations: Infinity, easing: 'ease-in-out' }));
+      });
+      L.push(q(k, '.cel-sweep').animate([
+        { transform: 'translate3d(-130%,0,0) skewX(-18deg)', opacity: 0 },
+        { transform: 'translate3d(-60%,0,0) skewX(-18deg)', opacity: 1, offset: .04 },
+        { transform: 'translate3d(260%,0,0) skewX(-18deg)', opacity: 1, offset: .26 },
+        { transform: 'translate3d(280%,0,0) skewX(-18deg)', opacity: 0, offset: .28 },
+        { transform: 'translate3d(280%,0,0) skewX(-18deg)', opacity: 0 }
+      ], { duration: 6000, delay: 1200, iterations: Infinity, easing: 'linear' }));
+      return L;
+    }
+    function syncLife() {
+      var on = animOn && inView && canAnim && !isRM();
+      for (var k = 0; k < N; k++) {
+        var want = on && k === idx;
+        if (want && !life[k]) life[k] = buildLife(k);
+        if (life[k]) life[k].forEach(function (a) { if (want) { if (a.playState !== 'running') a.play(); } else if (a.playState === 'running') a.pause(); });
+      }
+    }
+    // the card-change entrance: picture zooms 1.18 -> 1 with a parallax slide, lines rise in a stagger, the old picture sinks back
+    function enter(k, dir, from) {
+      if (!animOn || !canAnim || isRM()) return;
+      if (outA[k]) { outA[k].forEach(function (a) { a.cancel(); }); outA[k] = null; }
+      var ez = 'cubic-bezier(.2,.7,.2,1)';
+      q(k, '.cel-img').animate([{ scale: 1.18 }, { scale: 1 }], { duration: 1300, easing: 'cubic-bezier(.16,.8,.3,1)', fill: 'backwards' });
+      q(k, '.cel-pan').animate([{ transform: 'translate3d(' + (dir * 40) + 'px,0,0)' }, { transform: 'translate3d(0,0,0)' }], { duration: 1300, easing: ez, fill: 'backwards' });
+      var rise = [].slice.call(cards[k].querySelectorAll('.cel-rise'));
+      rise.forEach(function (el) {
+        var s = +el.style.getPropertyValue('--s') || 0;
+        el.animate([{ opacity: 0, transform: 'translate3d(0,36px,0)' }, { opacity: 1, transform: 'translate3d(0,0,0)' }],
+          { duration: 650, delay: 120 + Math.min(s * 90, 1500), easing: ez, fill: 'backwards' });
+      });
+      // the plain-text lines (tagline, time, meal) are wrapped in <p>/<em>: their words rise via .cel-w; the paragraph itself stays put
+      if (from != null && from !== k && cards[from]) {
+        outA[from] = [
+          q(from, '.cel-pan').animate([{ transform: 'scale(1)', opacity: 1 }, { transform: 'scale(.9)', opacity: .45 }], { duration: 700, easing: 'ease-out', fill: 'forwards' })
+        ];
+      }
+    }
 
     // first real interaction (swipe, arrow, dot, key): the hint and the breathing arrows go away for good
     function interacted() {
@@ -148,6 +212,7 @@
 
     function setState(i, announce) {
       if (i === idx && ready) return;
+      var was = idx, wasReady = ready;
       idx = i; ready = true;
       cards.forEach(function (c, k) {
         c.classList.toggle('is-active', k === i);
@@ -167,6 +232,8 @@
       cel.setAttribute('data-ev', EVENTS[i].id);
       if (announce) live.textContent = EVENTS[i].title + ', ' + (i + 1) + ' of ' + N;
       if (started) loadAround(i);
+      if (wasReady && started) { if (inView || !('IntersectionObserver' in window)) enter(i, i > was ? 1 : -1, was); }
+      syncLife();
       root.dispatchEvent(new CustomEvent('vws:card', { bubbles: true, detail: { id: EVENTS[i].id, index: i } }));
     }
 
@@ -226,11 +293,14 @@
         started = true; loadAround(idx); onScroll();
         var rm = isRM();
         if (!rm) { animOn = true; cel.classList.add('cel-anim'); }
-        if (!('IntersectionObserver' in window)) { cel.classList.add('in-view'); return; }
+        if (!('IntersectionObserver' in window)) { cel.classList.add('in-view'); inView = true; enter(idx, 1, null); syncLife(); return; }
         // one observer: loops run only while the carousel is on screen; the peek fires once at ~half visible
         var io = new IntersectionObserver(function (en) {
           var e = en[en.length - 1], r = e.intersectionRatio;
           cel.classList.toggle('in-view', r >= 0.12);
+          inView = r >= 0.12;
+          if (inView && !introDone0) { introDone0 = true; enter(idx, 1, null); }
+          syncLife();
           if (!rm && !touched) cel.classList.toggle('cel-hinting', r >= 0.12);
           if (!peeked && r >= 0.5 && !rm && !touched) { peeked = true; setTimeout(peek, 900); }
         }, { threshold: [0, 0.12, 0.5] });
