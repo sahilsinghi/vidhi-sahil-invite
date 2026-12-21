@@ -87,3 +87,12 @@ html.rm #countdown .cd-bob{animation:none!important}
 @media (prefers-reduced-motion:reduce){
   #countdown .cd-rule,#countdown .cd-lab{transform:none;opacity:1;transition:none}
   #countdown .cd-bob{animation:none!important}}
+
+/* beach life: WebGL canvas exactly over the painted background (fx/beach/beach.js); painted image is the fallback */
+#countdown .cd-gl{position:absolute;left:0;top:0;width:100%;height:100%;display:block;pointer-events:none}
+#countdown .cd-beach.gl{background-image:none}
+html.rm #countdown .cd-gl{display:none}
+html.rm #countdown .cd-beach.gl{background-image:url(assets/beach.webp)}
+@media (prefers-reduced-motion:reduce){
+  #countdown .cd-gl{display:none}
+  #countdown .cd-beach.gl{background-image:url(assets/beach.webp)}}
