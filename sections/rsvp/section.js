@@ -18,8 +18,8 @@
     el.innerHTML =
       '<div class="rsvp-art" aria-hidden="true" data-reveal="fade" style="--rt:1.6s"></div>' +
       '<div class="rsvp-in">' +
-        '<h2 class="rsvp-h" data-reveal="stagger" style="--rd:.35s">' + letters('Kindly RSVP') + '</h2>' +
-        '<p class="rsvp-line" data-reveal="words" style="--rd:.95s">We can\'t wait to celebrate by the sea</p>' +
+        '<h2 class="rsvp-h" data-sfx="slide-l" data-reveal="stagger" style="--rd:.35s">' + letters('Kindly RSVP') + '</h2>' +
+        '<p class="rsvp-line" data-sfx="slide-r" data-reveal="words" style="--rd:.95s">We can\'t wait to celebrate by the sea</p>' +
         '<div class="rsvp-contact" data-todo="confirm RSVP contact" data-reveal style="--rd:1.7s">' +
           '<p class="rsvp-name">' + CONTACT.name + '</p>' +
           '<p class="rsvp-num"><a href="tel:' + CONTACT.tel + '" aria-label="Call ' + CONTACT.name + ' on ' + CONTACT.phone + '">' + '<span class="rsvp-ph">' + CONTACT.phone + '</span></a></p>' +

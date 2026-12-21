@@ -51,9 +51,9 @@
     el.innerHTML =
       '<div class="wd-in">' +
         '<header class="wd-head">' +
-          '<h2 class="wd-title">' + words('Wardrobe Planner') + '</h2>' +
-          '<div class="wd-rule" aria-hidden="true" data-reveal style="--rd:.5s"><i></i><img src="' + BASE + 'shell_s.webp" alt="" width="126" height="135" loading="lazy"><i></i></div>' +
-          '<p class="wd-lead">' + words('Dress the Part, Celebrate in Style') + '</p>' +
+          '<h2 class="wd-title" data-sfx="slide-r">' + words('Wardrobe Planner') + '</h2>' +
+          '<div class="wd-rule" aria-hidden="true" data-sfx="grow" data-reveal style="--rd:.5s"><i></i><img src="' + BASE + 'shell_s.webp" alt="" width="126" height="135" loading="lazy"><i></i></div>' +
+          '<p class="wd-lead" data-sfx="slide-l">' + words('Dress the Part, Celebrate in Style') + '</p>' +
         '</header>' +
         '<div class="wd-tabs" role="tablist" aria-label="Choose an event" data-reveal style="--rd:.9s">' + tabs + '</div>' +
         '<div class="wd-body"><p class="wd-hint" id="wd-hint">Tap a celebration to see its dress code</p><div class="wd-panels">' + panels + '</div></div>' +

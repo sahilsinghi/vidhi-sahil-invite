@@ -86,15 +86,16 @@
           '<div class="cel-track" tabindex="0">' + EVENTS.map(cardHTML).join('') + '</div>' +
           '<button type="button" class="cel-arrow cel-prev" aria-label="Previous celebration">' + CHEV_L + '</button>' +
           '<button type="button" class="cel-arrow cel-next" aria-label="Next celebration">' + CHEV_R + '</button>' +
-          '<div class="cel-hint" aria-hidden="true">' +
-            '<span class="cel-hint-trail"><i></i><i></i><i></i></span>' +
-            '<svg class="cel-hand" viewBox="0 0 32 32" width="26" height="26" aria-hidden="true" focusable="false"><path d="M12 15.5V7.2a1.7 1.7 0 0 1 3.4 0v6.3m0-1.2a1.7 1.7 0 0 1 3.4 0v1.4m0-.7a1.7 1.7 0 0 1 3.3 0v1.4m0-.5a1.6 1.6 0 0 1 3.2.3v6.3c0 4-2.6 7-6.6 7h-1.7c-2.4 0-3.9-.9-5.2-2.7l-4.2-5.7a1.7 1.7 0 0 1 2.6-2.2l2.4 2.4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>' +
-            '<span class="cel-hint-txt"><span class="cel-t-touch">Swipe to explore</span><span class="cel-t-mouse">Swipe or use the arrows</span></span>' +
-            '<span class="cel-hint-trail r"><i></i><i></i><i></i></span>' +
-          '</div>' +
           '<div class="cel-ctl">' +
             '<div class="cel-dots">' + dots + '</div>' +
             '<p class="cel-count" aria-hidden="true"><span class="cel-n">1</span> / ' + N + '</p>' +
+          '</div>' +
+          '<div class="cel-hint">' +
+            '<span class="cel-hint-row" aria-hidden="true">' +
+              '<svg class="cel-hand" viewBox="0 0 32 32" width="30" height="30" focusable="false"><path d="M12 15.5V7.2a1.7 1.7 0 0 1 3.4 0v6.3m0-1.2a1.7 1.7 0 0 1 3.4 0v1.4m0-.7a1.7 1.7 0 0 1 3.3 0v1.4m0-.5a1.6 1.6 0 0 1 3.2.3v6.3c0 4-2.6 7-6.6 7h-1.7c-2.4 0-3.9-.9-5.2-2.7l-4.2-5.7a1.7 1.7 0 0 1 2.6-2.2l2.4 2.4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>' +
+              '<span class="cel-hint-trail"><i></i><i></i><i></i></span>' +
+            '</span>' +
+            '<span class="cel-hint-txt"><span class="cel-t-touch">Swipe to see all four celebrations</span><span class="cel-t-mouse">Swipe or use the arrows to see all four celebrations</span></span>' +
           '</div>' +
           '<p class="cel-live sr-only" aria-live="polite" aria-atomic="true"></p>' +
         '</div>' +

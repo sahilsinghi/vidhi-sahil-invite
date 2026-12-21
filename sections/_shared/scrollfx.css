@@ -1,0 +1,40 @@
+/* scrollfx: scroll-linked horizontal motion. Attribute driven: data-sfx="slide-l|slide-r|drift|drift-r|grow|wipe|wipe-r".
+   Only the INDIVIDUAL properties translate / scale / clip-path are animated (never transform, so reveal.js and section CSS keep theirs).
+   Nothing applies until scrollfx.js adds html.sfx-css (native view() timelines) or html.sfx-js (rAF fallback) after the invitation is opened,
+   and never under reduced motion. Elements scrollfx.js finds in conflict get [data-sfx-skip] and stay untouched.
+   Tuning (per element, inline style): --sfx-d slide distance (default 56px), --sfx-dr drift amplitude (default 28px), --sfx-s grow start scale (.2). */
+:root{ --sfx-d:56px; --sfx-dr:28px; --sfx-s:.2; }
+
+/* ---------- Path A: native scroll-driven animations ---------- */
+@supports (animation-timeline: view()) {
+  @keyframes sfx-slide-l { from { translate: calc(var(--sfx-d) * -1) 0; } to { translate: 0 0; } }
+  @keyframes sfx-slide-r { from { translate: var(--sfx-d) 0; } to { translate: 0 0; } }
+  @keyframes sfx-drift   { from { translate: calc(var(--sfx-dr) * -1) 0; } to { translate: var(--sfx-dr) 0; } }
+  @keyframes sfx-drift-r { from { translate: var(--sfx-dr) 0; } to { translate: calc(var(--sfx-dr) * -1) 0; } }
+  @keyframes sfx-grow    { from { scale: var(--sfx-s) 1; } to { scale: 1 1; } }
+  @keyframes sfx-wipe    { from { clip-path: inset(-20% 100% -20% -2%); } to { clip-path: inset(-20% -2% -20% -2%); } }
+  @keyframes sfx-wipe-r  { from { clip-path: inset(-20% -2% -20% 100%); } to { clip-path: inset(-20% -2% -20% -2%); } }
+
+  html.sfx-css [data-sfx]:not([data-sfx-skip]) {
+    animation-duration: 1ms; animation-timing-function: linear; animation-fill-mode: both; animation-timeline: view();
+  }
+  html.sfx-css [data-sfx="slide-l"]:not([data-sfx-skip]) { animation-name: sfx-slide-l; animation-range: cover 0% cover 35%; }
+  html.sfx-css [data-sfx="slide-r"]:not([data-sfx-skip]) { animation-name: sfx-slide-r; animation-range: cover 0% cover 35%; }
+  html.sfx-css [data-sfx="drift"]:not([data-sfx-skip])   { animation-name: sfx-drift;   animation-range: cover 0% cover 100%; }
+  html.sfx-css [data-sfx="drift-r"]:not([data-sfx-skip]) { animation-name: sfx-drift-r; animation-range: cover 0% cover 100%; }
+  html.sfx-css [data-sfx="grow"]:not([data-sfx-skip])    { animation-name: sfx-grow;    animation-range: cover 0% cover 35%; }
+  html.sfx-css [data-sfx="wipe"]:not([data-sfx-skip])    { animation-name: sfx-wipe;    animation-range: entry 0% entry 85%; }
+  html.sfx-css [data-sfx="wipe-r"]:not([data-sfx-skip])  { animation-name: sfx-wipe-r;  animation-range: entry 0% entry 85%; }
+}
+
+/* ---------- Path B: fallback (iOS Safari etc.). scrollfx.js writes --sfx-p (0..1) per element, with the same ranges as above ---------- */
+html.sfx-js [data-sfx="slide-l"]:not([data-sfx-skip]) { translate: calc((1 - var(--sfx-p, 0)) * var(--sfx-d) * -1) 0; }
+html.sfx-js [data-sfx="slide-r"]:not([data-sfx-skip]) { translate: calc((1 - var(--sfx-p, 0)) * var(--sfx-d)) 0; }
+html.sfx-js [data-sfx="drift"]:not([data-sfx-skip])   { translate: calc((var(--sfx-p, 0) * 2 - 1) * var(--sfx-dr)) 0; }
+html.sfx-js [data-sfx="drift-r"]:not([data-sfx-skip]) { translate: calc((1 - var(--sfx-p, 0) * 2) * var(--sfx-dr)) 0; }
+html.sfx-js [data-sfx="grow"]:not([data-sfx-skip])    { scale: calc(var(--sfx-s) + (1 - var(--sfx-s)) * var(--sfx-p, 0)) 1; }
+html.sfx-js [data-sfx="wipe"]:not([data-sfx-skip])    { clip-path: inset(-20% calc((1 - var(--sfx-p, 0)) * 100% - 2% * var(--sfx-p, 0)) -20% -2%); }
+html.sfx-js [data-sfx="wipe-r"]:not([data-sfx-skip])  { clip-path: inset(-20% -2% -20% calc((1 - var(--sfx-p, 0)) * 100% - 2% * var(--sfx-p, 0))); }
+
+/* per-target tuning (kept here so section markup only carries the data-sfx attribute) */
+#destination .dst-route[data-sfx]{ --sfx-dr:22px; }

@@ -43,8 +43,8 @@
     el.classList.add('dst-sec');
     el.innerHTML =
       '<div class="dst-in">' +
-        '<h2 class="dst-h" data-reveal="words"><span class="dst-t">The Destination</span></h2>' +
-        '<img class="dst-rule" data-reveal="draw" style="--rd:.3s;--rt:1.4s" src="' + BASE + 'assets/rule.webp" alt="" width="485" height="60" decoding="async">' +
+        '<h2 class="dst-h" data-sfx="slide-r" data-reveal="words"><span class="dst-t">The Destination</span></h2>' +
+        '<img class="dst-rule" data-sfx="grow" data-reveal="draw" style="--rd:.3s;--rt:1.4s" src="' + BASE + 'assets/rule.webp" alt="" width="485" height="60" decoding="async">' +
         '<div class="dst-pinzone" data-reveal style="--rd:.15s">' +
           '<div class="dst-pin" id="dest-pin">' +
             '<span class="dst-glow" aria-hidden="true"></span>' +
@@ -53,16 +53,16 @@
           '</div>' +
         '</div>' +
         '<div class="dst-block">' +
-          '<div class="dst-route" aria-hidden="true">' + dotsSvg() + lightHtml() + '</div>' +
+          '<div class="dst-route" data-sfx="drift" aria-hidden="true">' + dotsSvg() + lightHtml() + '</div>' +
           '<p class="dst-name" data-reveal="words" style="--rd:.1s"><span>InterContinental Chennai</span> <span>Mahabalipuram Resort</span></p>' +
-          '<p class="dst-addr" data-reveal style="--rd:.2s">East Coast Road, Mahabalipuram</p>' +
+          '<p class="dst-addr" data-sfx="slide-l" data-reveal style="--rd:.2s">East Coast Road, Mahabalipuram</p>' +
         '</div>' +
         '<div class="dst-info" data-reveal="stagger" style="--rd:.1s"><div class="dst-btnw"><a class="dst-btn" href="' + MAPS + '" target="_blank" rel="noopener">' +
           '<span class="dst-btn-t">Open Location</span><span class="dst-arrow" aria-hidden="true">\u2192</span>' +
           '<span class="sr-only"> (opens Google Maps in a new tab)</span></a></div>' +
         '<span class="dst-hair" aria-hidden="true"></span>' +
         '<p class="dst-help">Tap to get directions on Google Maps</p></div>' +
-        '<div class="dst-resort" data-reveal="zoom" style="--rt:1.6s" aria-hidden="true"><img data-src="' + BASE + 'assets/dest_resort.webp" alt="" width="1080" height="961" decoding="async">' +
+        '<div class="dst-resort" data-sfx="wipe" data-reveal="zoom" style="--rt:1.6s" aria-hidden="true"><img data-src="' + BASE + 'assets/dest_resort.webp" alt="" width="1080" height="961" decoding="async">' +
           '<div class="dst-fx">' + fxHtml() + '</div></div>' +
       '</div>' +
       '<footer class="dst-foot"><p data-reveal="words" style="--rd:.15s">Designed by Pixels By Prachi</p></footer>';

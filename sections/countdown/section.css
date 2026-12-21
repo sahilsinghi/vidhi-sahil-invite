@@ -15,9 +15,9 @@
 /* four shell tiles */
 #countdown .cd-tiles{margin-top:calc(54 * var(--u));width:calc(940 * var(--u));max-width:100%;position:relative;z-index:2;
   --min:max(calc(150 * var(--u)),3.9rem);
-  display:grid;grid-template-columns:repeat(auto-fit,minmax(var(--min),1fr));gap:calc(24 * var(--u)) calc(30 * var(--u));justify-items:center}
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:calc(24 * var(--u)) calc(30 * var(--u));justify-items:center}
 #countdown .cd-tiles[hidden]{display:none}
-#countdown .cd-tile{position:relative;width:100%;max-width:calc(234 * var(--u));min-width:3.9rem;aspect-ratio:216/181}
+#countdown .cd-tile{position:relative;width:100%;max-width:calc(234 * var(--u));min-width:0;aspect-ratio:216/181;container-type:inline-size}
 #countdown .cd-bob{position:absolute;inset:0;display:block;background:center/100% 100% no-repeat;will-change:auto}
 #countdown .t1 .cd-bob{background-image:url(assets/shell1.webp)}
 #countdown .t2 .cd-bob{background-image:url(assets/shell2.webp)}
@@ -25,10 +25,11 @@
 #countdown .t4 .cd-bob{background-image:url(assets/shell4.webp)}
 #countdown .cd-txt{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
   padding-top:8%;font-family:var(--cd-serif);color:var(--brown);line-height:1}
-#countdown .cd-num{display:block;font-weight:700;font-size:max(1.2rem,calc(66 * var(--u)));
+#countdown .cd-num{display:block;font-weight:700;font-size:min(max(1.2rem,calc(66 * var(--u))),32cqw);
   font-variant-numeric:tabular-nums lining-nums;font-feature-settings:"tnum" 1,"lnum" 1;min-width:2ch;text-align:center;letter-spacing:.01em}
 #countdown .cd-lab{display:block;margin-top:.28em;font-weight:700;text-transform:uppercase;letter-spacing:.035em;
-  font-size:max(.62rem,calc(27 * var(--u)))}
+  font-size:min(max(.62rem,calc(27 * var(--u))),15cqw);white-space:nowrap}
+/* the four shells always stay in one row (4 equal columns); numbers and labels shrink with the shell (cqw) instead of the row wrapping */
 @media (max-width:380px){#countdown .cd-lab{letter-spacing:.01em}}
 #countdown .cd-num.tick{animation:cdTick .15s ease-out}
 @keyframes cdTick{from{opacity:.15;transform:translate3d(0,-.14em,0) scale(.94)}to{opacity:1;transform:none}}

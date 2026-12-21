@@ -3,10 +3,11 @@
 #rsvp .rsvp-art{position:absolute;left:0;right:0;top:0;width:100%;aspect-ratio:1080/380;
   background:url(assets/rsvp_top.webp) center top/100% 100% no-repeat;pointer-events:none}
 #rsvp .rsvp-in{position:relative;display:flex;flex-direction:column;align-items:center;
-  padding:calc(185 * var(--u)) calc(70 * var(--u)) calc(70 * var(--u))}
+  padding:calc(185 * var(--u)) calc(70 * var(--u)) calc(70 * var(--u));container-type:inline-size}
 
 #rsvp .rsvp-h{font-family:var(--caps);font-weight:500;color:var(--olive);text-transform:uppercase;margin:0;
-  font-size:max(1.05rem,calc(70 * var(--u)));letter-spacing:.3em;text-indent:.3em;line-height:1.2;overflow-wrap:anywhere}
+  font-size:min(max(1.05rem,calc(70 * var(--u))),7.6cqw);letter-spacing:.3em;text-indent:.3em;line-height:1.2;white-space:nowrap}
+/* "Kindly RSVP" never splits inside a word: one line always, and the size is capped to the column width (cqw) so bigger user text just shrinks it to fit */
 #rsvp .rsvp-line{font-family:'Cardo','Cormorant Garamond',Georgia,'Times New Roman',serif;font-weight:400;color:var(--brown);
   margin:calc(16 * var(--u)) 0 0;font-size:max(1rem,calc(42 * var(--u)));line-height:1.35;text-wrap:balance}
 #rsvp .rsvp-contact{margin-top:calc(78 * var(--u));display:flex;flex-direction:column;align-items:center;

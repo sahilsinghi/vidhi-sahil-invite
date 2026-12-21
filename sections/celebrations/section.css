@@ -154,59 +154,59 @@
 #celebrations .cel-slide { will-change: transform; }
 #celebrations .cel-car { --ease: cubic-bezier(.22, .61, .28, 1); }
 
-/* swipe hint: a quiet pill on the foot of the art */
+/* swipe hint: real text + an animated hand, in the clear space under the dots (never over the art).
+   Sizes use rem so browser text zoom scales them; the pill may wrap to two centred lines. */
 #celebrations .cel-hint {
-  position: absolute; left: 50%; top: calc(1085 * var(--u)); z-index: 3; margin-left: 0;
-  transform: translateX(-50%); display: flex; align-items: center; gap: max(8px, calc(14 * var(--u)));
-  padding: max(6px, calc(12 * var(--u))) max(14px, calc(30 * var(--u)));
-  border-radius: 999px; white-space: nowrap; pointer-events: none;
-  color: #5b4a2c; background: rgba(253, 244, 238, .88); border: 1px solid rgba(184, 147, 74, .8);
-  box-shadow: 0 2px 10px rgba(80, 50, 60, .16);
-  font-family: var(--font-cap); font-weight: 600; letter-spacing: .14em; text-transform: uppercase;
-  font-size: max(12px, calc(30 * var(--u)));
+  position: relative; z-index: 3; box-sizing: border-box; width: fit-content; max-width: calc(100% - 24px);
+  margin: max(6px, calc(12 * var(--u))) auto 0;
+  display: flex; flex-direction: column; align-items: center; gap: .3rem;
+  padding: .55rem 1.1rem .7rem; border-radius: 1.6rem; pointer-events: none; text-align: center;
+  color: #5b4a2c; background: rgba(253, 244, 238, .92); border: 1px solid rgba(184, 147, 74, .9);
+  box-shadow: 0 2px 12px rgba(80, 50, 60, .18);
+  font-family: var(--font-cap); font-weight: 700; letter-spacing: .03em;
+  font-size: max(1.0625rem, calc(40 * var(--u))); line-height: 1.25;       /* >= 17px; 19px on desktop */
   transition: opacity .6s ease;
 }
 #celebrations .cel-hint.is-gone { opacity: 0; visibility: hidden; transition: opacity .5s ease, visibility 0s .5s; }
-#celebrations .cel-hand { flex: none; color: #8a6a2f; width: max(22px, calc(44 * var(--u))); height: auto; }
+#celebrations .cel-hint-txt { display: block; text-wrap: balance; overflow-wrap: break-word; }
+#celebrations .cel-hint-row { display: flex; align-items: center; gap: 1.15rem; padding-left: 1.5rem; }
+#celebrations .cel-hand { flex: none; color: #8a6a2f; width: 1.9rem; height: auto; }
 #celebrations .cel-t-mouse { display: none; }
 @media (hover: hover) and (pointer: fine) {
   #celebrations .cel-t-touch { display: none; }
   #celebrations .cel-t-mouse { display: inline; }
 }
-#celebrations .cel-hint-trail { display: flex; gap: 3px; color: #b8934a; }
-#celebrations .cel-hint-trail i {
-  width: 5px; height: 5px; border-radius: 50%; background: currentColor; opacity: .35;
-}
-#celebrations .cel-hint-trail.r i:nth-child(1) { opacity: .25; }
-#celebrations .cel-hint-trail.r i:nth-child(3) { opacity: .6; }
-#celebrations .cel-hint-trail:not(.r) { display: none; }
+#celebrations .cel-hint-trail { display: flex; gap: 5px; color: #b8934a; }
+#celebrations .cel-hint-trail i { width: 6px; height: 6px; border-radius: 50%; background: currentColor; opacity: .45; }
 
-/* loops run only while the carousel is on screen and untouched */
-#celebrations .cel.cel-anim.in-view:not(.cel-touched) .cel-hand { animation: cel-swipe 2.6s var(--ease) infinite; }
-#celebrations .cel.cel-anim.in-view:not(.cel-touched) .cel-hint-trail.r i { animation: cel-trail 2.6s ease-in-out infinite; }
-#celebrations .cel.cel-anim.in-view:not(.cel-touched) .cel-hint-trail.r i:nth-child(2) { animation-delay: .18s; }
-#celebrations .cel.cel-anim.in-view:not(.cel-touched) .cel-hint-trail.r i:nth-child(3) { animation-delay: .36s; }
-@keyframes cel-swipe {
-  0%, 12% { transform: translate3d(8px, 0, 0) rotate(8deg); opacity: .6; }
-  55% { transform: translate3d(-10px, 0, 0) rotate(-6deg); opacity: 1; }
-  80%, 100% { transform: translate3d(-10px, 0, 0) rotate(-6deg); opacity: 0; }
+/* loops run only while the carousel is on screen and untouched. One 2 s beat drives hand, trail and next arrow. */
+#celebrations .cel.cel-anim.in-view:not(.cel-touched) .cel-hand { animation: cel-swipe 2s var(--ease) infinite; }
+#celebrations .cel.cel-anim.in-view:not(.cel-touched) .cel-hint-trail i { animation: cel-trail 2s ease-in-out infinite; }
+#celebrations .cel.cel-anim.in-view:not(.cel-touched) .cel-hint-trail i:nth-child(3) { animation-delay: .12s; }
+#celebrations .cel.cel-anim.in-view:not(.cel-touched) .cel-hint-trail i:nth-child(2) { animation-delay: .24s; }
+#celebrations .cel.cel-anim.in-view:not(.cel-touched) .cel-hint-trail i:nth-child(1) { animation-delay: .36s; }
+@keyframes cel-swipe {                       /* ~38px to the left, fading in then out */
+  0%   { transform: translate3d(14px, 0, 0) rotate(8deg); opacity: 0; }
+  14%  { transform: translate3d(14px, 0, 0) rotate(8deg); opacity: 1; }
+  62%  { transform: translate3d(-24px, 0, 0) rotate(-8deg); opacity: 1; }
+  82%, 100% { transform: translate3d(-24px, 0, 0) rotate(-8deg); opacity: 0; }
 }
-@keyframes cel-trail { 0%, 100% { opacity: .2; } 50% { opacity: .9; } }
+@keyframes cel-trail { 0%, 14% { opacity: .2; } 45% { opacity: 1; } 80%, 100% { opacity: .2; } }
 
-/* arrows breathe until the first interaction */
+/* the next arrow gives a gentle nudge on the same 2 s beat, until the first interaction */
 #celebrations .cel-arrow::after {
   content: ''; position: absolute; inset: -1px; border-radius: 50%; border: 1px solid rgba(184, 147, 74, .9);
   opacity: 0; pointer-events: none;
 }
-#celebrations .cel.cel-hinting .cel-arrow:not([aria-disabled="true"]) { animation: cel-breathe 3.2s ease-in-out infinite; }
-#celebrations .cel.cel-hinting .cel-arrow:not([aria-disabled="true"])::after { animation: cel-ring 3.2s ease-out infinite; }
-@keyframes cel-breathe { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.1); } }
-@keyframes cel-ring { 0% { transform: scale(1); opacity: .7; } 70%, 100% { transform: scale(1.55); opacity: 0; } }
+#celebrations .cel.cel-hinting .cel-next:not([aria-disabled="true"]) { animation: cel-nudge 2s var(--ease) infinite; }
+#celebrations .cel.cel-hinting .cel-next:not([aria-disabled="true"])::after { animation: cel-ring 2s ease-out infinite; }
+@keyframes cel-nudge { 0%, 14%, 82%, 100% { transform: none; } 55% { transform: translate3d(-7px, 0, 0) scale(1.08); } }
+@keyframes cel-ring { 0%, 14% { transform: scale(1); opacity: 0; } 30% { opacity: .7; } 85%, 100% { transform: scale(1.55); opacity: 0; } }
 
 /* card states: inactive cards sit back; the active one comes forward and its lines rise in */
 #celebrations .cel.cel-anim .cel-inner {
   transform: scale(.94); opacity: .55; transform-origin: 50% 40%;
-  transition: transform .9s var(--ease), opacity .7s ease;
+  transition: transform .6s var(--ease), opacity .45s ease;
 }
 #celebrations .cel.cel-anim .cel-card.is-active .cel-inner { transform: none; opacity: 1; }
 
@@ -217,21 +217,27 @@
 #celebrations .cel .cel-w { display: inline-block; }
 #celebrations .cel.cel-anim.in-view .cel-card.is-active .cel-rise {
   opacity: 1; transform: none;
-  transition: opacity .9s var(--ease) calc(var(--s, 0) * 95ms + 250ms), transform 1s var(--ease) calc(var(--s, 0) * 95ms + 250ms);
+  transition: opacity .45s var(--ease) calc(var(--s, 0) * 28ms + 30ms), transform .52s var(--ease) calc(var(--s, 0) * 28ms + 30ms);
 }
 #celebrations .cel.cel-anim .cel-orn.cel-rise { transform: translate3d(0, calc(30 * var(--u)), 0) scale(.7); }
 #celebrations .cel.cel-anim.in-view .cel-card.is-active .cel-orn.cel-rise { transform: none; }
 
 /* image: eases from a slight zoom; then a very slow drift while active and on screen */
-#celebrations .cel.cel-anim .cel-img { scale: 1.1; translate: 0 3%; transition: opacity .5s ease, scale 1.8s var(--ease), translate 1.8s var(--ease); }
+#celebrations .cel.cel-anim .cel-img { scale: 1.1; translate: 0 3%; transition: opacity .5s ease, scale 1s var(--ease), translate 1s var(--ease); }
 #celebrations .cel.cel-anim .cel-card.is-active .cel-img { scale: 1; translate: 0 0; }
-#celebrations .cel.cel-anim.in-view .cel-card.is-active .cel-img { animation: cel-drift 18s ease-in-out 2s infinite alternate; }
+#celebrations .cel.cel-anim.in-view .cel-card.is-active .cel-img { animation: cel-drift 18s ease-in-out 1.1s infinite alternate; }
 @keyframes cel-drift { from { scale: 1; } to { scale: 1.045; } }
 
-/* reduced motion: no parallax, no nudge, no fades. (JS also skips parallax and smooth scrolling.) */
+/* reduced motion: no parallax, no nudge, no fades. (JS also skips parallax and smooth scrolling.)
+   The hint stays visible but static (hand at rest, dots lit evenly) until the first interaction. */
 html.rm #celebrations .cel-img { transform: none !important; transition: none; opacity: 1; }
 html.rm #celebrations .cel-arrow, html.rm #celebrations .cel-arrow::after, html.rm #celebrations .cel-dot span, html.rm #celebrations .cel-hand, html.rm #celebrations .cel-hint i { transition: none; animation: none !important; }
+/* base.css forces `html.rm [data-reveal] > *` to opacity 1 !important: keep a disabled arrow hidden, and a used hint gone */
+html.rm #celebrations .cel-arrow[aria-disabled="true"], html.rm #celebrations .cel-hint.is-gone { opacity: 0 !important; visibility: hidden; pointer-events: none; }
+html.rm #celebrations .cel-hand { opacity: 1; transform: none; }
 @media (prefers-reduced-motion: reduce) {
   #celebrations .cel-img { transform: none !important; transition: none; opacity: 1; }
   #celebrations .cel-arrow, #celebrations .cel-arrow::after, #celebrations .cel-dot span, #celebrations .cel-hand, #celebrations .cel-hint i { transition: none; animation: none !important; }
+  #celebrations .cel-arrow[aria-disabled="true"], #celebrations .cel-hint.is-gone { opacity: 0 !important; visibility: hidden; pointer-events: none; }
+  #celebrations .cel-hand { opacity: 1; transform: none; }
 }
