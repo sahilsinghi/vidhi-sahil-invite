@@ -11,29 +11,28 @@
     return 'sections/celebrations/';
   })();
 
-  // Words come from docs/build-plan.md section 1.1 and the section 8 decisions.
-  // `todo` keys mark anything the client has not confirmed.
-  // Venue lines show on every card (as in the client's PDF); the data-todo markers stay until real venues arrive.
+  // Names, themes and venues are the client's confirmed wording (spelling kept letter for letter).
+  // `todo` keys mark anything the client has not confirmed (time/meal only now; venues are confirmed).
   var EVENTS = [
     { id: 'bhaat', mon: 'JAN', day: '27', dow: 'WED', title: 'Bhaat',
-      tag: 'The promise made with a full heart.',
+      tag: 'Gulaabi Chowk',
       time: 'Bhaat followed by Mehendi 11:00 am onwards',
-      venue: 'Venue', venueTodo: 'venue-bhaat',
+      venue: 'Vaibhava Lawn',
       meal: 'Followed by dinner', mealTodo: 'bhaat-meal' },
-    { id: 'sangeet', mon: 'JAN', day: '27', dow: 'WED', title: 'Sangeeth',
-      tag: 'The promise made with a full heart.',
+    { id: 'sangeet', mon: 'JAN', day: '27', dow: 'WED', title: 'Sangeet',
+      tag: 'The Velvet Soirée',
       time: '7:00 pm onwards',
-      venue: 'Venue', venueTodo: 'venue-sangeet',
+      venue: 'Vaibhava (Grand Ballroom)',
       meal: 'Followed by dinner' },
-    { id: 'haldi', mon: 'JAN', day: '28', dow: 'THUR', title: 'The Wedding Vows',
-      tag: 'The promise made with a full heart.',
+    { id: 'haldi', mon: 'JAN', day: '28', dow: 'THUR', title: 'Haldi',
+      tag: 'Sun-Kissed in Amalfi',
       time: '10:00 am onwards',
-      venue: 'Venue', venueTodo: 'venue-haldi',
+      venue: 'Poolside Lawn',
       meal: 'Followed by lunch' },
-    { id: 'wedding', mon: 'JAN', day: '28', dow: 'THUR', title: 'The Wedding Vows',
-      tag: 'The promise made with a full heart.',
+    { id: 'wedding', mon: 'JAN', day: '28', dow: 'THUR', title: 'Varmala & Pheras',
+      tag: 'Amrit Milan',
       time: '5:00 pm onwards',
-      venue: 'Venue', venueTodo: 'venue-wedding-confirm',
+      venue: 'Beach Lawn',
       meal: 'Followed by dinner' }
   ];
   var N = EVENTS.length;
