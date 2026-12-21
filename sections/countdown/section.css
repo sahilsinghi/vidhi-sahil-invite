@@ -1,0 +1,89 @@
+/* Counting down to forever. Design px via --u; text floors in rem so a bigger user text size is honoured. */
+#countdown.cd-sec{background:#ecf4fc;position:relative;
+  --cd-serif:'Cardo','Cormorant Garamond',Georgia,'Times New Roman',serif}
+#countdown .cd-in{position:relative;display:flex;flex-direction:column;align-items:center;padding-top:calc(110 * var(--u))}
+
+/* heading between two gold hairlines */
+#countdown .cd-h{display:flex;align-items:center;justify-content:center;gap:calc(26 * var(--u));width:calc(960 * var(--u));max-width:100%;
+  margin:0;padding:0 calc(10 * var(--u));font-weight:400}
+#countdown .cd-title{flex:0 1 auto;font-family:var(--caps);font-weight:600;color:var(--brown);text-transform:uppercase;
+  font-size:max(.78rem,calc(36 * var(--u)));letter-spacing:.2em;line-height:1.35;text-align:center;text-wrap:balance;margin-right:-.2em}
+#countdown .cd-h.wrapped .cd-rule{display:none}
+#countdown .cd-rule{flex:1 1 calc(30 * var(--u));min-width:0;height:1.5px;
+  background:linear-gradient(90deg,rgba(184,147,74,0),var(--gold) 30%,var(--gold) 65%,rgba(184,147,74,0))}
+
+/* four shell tiles */
+#countdown .cd-tiles{margin-top:calc(54 * var(--u));width:calc(940 * var(--u));max-width:100%;position:relative;z-index:2;
+  --min:max(calc(150 * var(--u)),3.9rem);
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(var(--min),1fr));gap:calc(24 * var(--u)) calc(30 * var(--u));justify-items:center}
+#countdown .cd-tiles[hidden]{display:none}
+#countdown .cd-tile{position:relative;width:100%;max-width:calc(234 * var(--u));min-width:3.9rem;aspect-ratio:216/181}
+#countdown .cd-bob{position:absolute;inset:0;display:block;background:center/100% 100% no-repeat;will-change:auto}
+#countdown .t1 .cd-bob{background-image:url(assets/shell1.webp)}
+#countdown .t2 .cd-bob{background-image:url(assets/shell2.webp)}
+#countdown .t3 .cd-bob{background-image:url(assets/shell3.webp)}
+#countdown .t4 .cd-bob{background-image:url(assets/shell4.webp)}
+#countdown .cd-txt{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding-top:8%;font-family:var(--cd-serif);color:var(--brown);line-height:1}
+#countdown .cd-num{display:block;font-weight:700;font-size:max(1.2rem,calc(66 * var(--u)));
+  font-variant-numeric:tabular-nums lining-nums;font-feature-settings:"tnum" 1,"lnum" 1;min-width:2ch;text-align:center;letter-spacing:.01em}
+#countdown .cd-lab{display:block;margin-top:.28em;font-weight:700;text-transform:uppercase;letter-spacing:.035em;
+  font-size:max(.62rem,calc(27 * var(--u)))}
+@media (max-width:380px){#countdown .cd-lab{letter-spacing:.01em}}
+#countdown .cd-num.tick{animation:cdTick .15s ease-out}
+@keyframes cdTick{from{opacity:.15;transform:translate3d(0,-.14em,0) scale(.94)}to{opacity:1;transform:none}}
+
+/* very slow shimmer across each shell (masked to the shell shape; transform only) */
+#countdown .cd-sheen{position:absolute;inset:0;overflow:hidden;pointer-events:none;
+  -webkit-mask:center/100% 100% no-repeat;mask:center/100% 100% no-repeat}
+#countdown .t1 .cd-sheen{-webkit-mask-image:url(assets/shell1.webp);mask-image:url(assets/shell1.webp)}
+#countdown .t2 .cd-sheen{-webkit-mask-image:url(assets/shell2.webp);mask-image:url(assets/shell2.webp)}
+#countdown .t3 .cd-sheen{-webkit-mask-image:url(assets/shell3.webp);mask-image:url(assets/shell3.webp)}
+#countdown .t4 .cd-sheen{-webkit-mask-image:url(assets/shell4.webp);mask-image:url(assets/shell4.webp)}
+#countdown .cd-sheen i{position:absolute;top:0;bottom:0;left:0;width:60%;transform:translate3d(-120%,0,0);
+  background:linear-gradient(100deg,rgba(255,255,255,0),rgba(255,252,240,.7),rgba(255,255,255,0));
+  animation:cdSheen 11s ease-in-out infinite}
+#countdown .t2 .cd-sheen i{animation-delay:1.1s}#countdown .t3 .cd-sheen i{animation-delay:2.2s}#countdown .t4 .cd-sheen i{animation-delay:3.3s}
+@keyframes cdSheen{0%,55%{transform:translate3d(-120%,0,0)}100%{transform:translate3d(260%,0,0)}}
+#countdown.paused .cd-sheen i{animation-play-state:paused}
+
+/* event started */
+#countdown .cd-done{margin:calc(50 * var(--u)) auto 0;display:flex;flex-direction:column;align-items:center;gap:calc(14 * var(--u));
+  font-family:var(--cd-serif);font-style:italic;font-weight:400;color:var(--brown);position:relative;z-index:2;
+  font-size:max(1.3rem,calc(66 * var(--u)));line-height:1.2;padding:0 calc(60 * var(--u));text-align:center;text-wrap:balance}
+#countdown .cd-done[hidden]{display:none}
+#countdown .cd-done-shell{width:calc(150 * var(--u));min-width:3.5rem;aspect-ratio:216/181;background:url(assets/shell2.webp) center/100% 100% no-repeat}
+
+/* painted beach melts into the sky; tiles sit just above the palms */
+#countdown .cd-beach{position:relative;z-index:1;width:100%;aspect-ratio:1080/921;margin-top:calc(-125 * var(--u));
+  background:url(assets/beach.webp) center bottom/100% 100% no-repeat;pointer-events:none}
+#countdown.cd-started .cd-beach{margin-top:calc(-10 * var(--u))}
+
+html.rm #countdown .cd-num.tick,html.rm #countdown .cd-sheen i{animation:none}
+html.rm #countdown .cd-sheen{display:none}
+@media (prefers-reduced-motion:reduce){
+  #countdown .cd-num.tick,#countdown .cd-sheen i{animation:none}
+  #countdown .cd-sheen{display:none}
+}
+
+/* heading hairlines draw outward from the title; labels rise in turn under the numbers */
+#countdown .cd-rule{transform:scaleX(0);transition:transform 1.2s cubic-bezier(.65,0,.25,1) .35s}
+#countdown .cd-rule:first-child{transform-origin:100% 50%}
+#countdown .cd-rule:last-child{transform-origin:0 50%}
+#countdown .cd-h.in .cd-rule{transform:scaleX(1)}
+#countdown .cd-lab{opacity:0;transform:translate3d(0,.5em,0);
+  transition:opacity .8s var(--ease-out),transform .9s var(--ease-out);transition-delay:calc(.55s + var(--i,0) * .14s)}
+#countdown .cd-tile.in .cd-lab{opacity:1;transform:none}
+/* shells float gently, each at its own pace and phase (transform only; paused off-screen by reveal.js) */
+#countdown .cd-tile.in .cd-bob{animation:cdFloat 7s ease-in-out infinite alternate}
+#countdown .cd-tile.t2.in .cd-bob{animation-duration:8.3s;animation-delay:-2.1s}
+#countdown .cd-tile.t3.in .cd-bob{animation-duration:6.6s;animation-delay:-4.4s}
+#countdown .cd-tile.t4.in .cd-bob{animation-duration:7.7s;animation-delay:-1s}
+@keyframes cdFloat{from{transform:translate3d(0,calc(-5 * var(--u)),0) rotate(-.5deg)}to{transform:translate3d(0,calc(5 * var(--u)),0) rotate(.5deg)}}
+#countdown.paused .cd-bob{animation-play-state:paused}
+#countdown .cd-beach{transform-origin:50% 100%}
+html.rm #countdown .cd-rule,html.rm #countdown .cd-lab{transform:none;opacity:1;transition:none}
+html.rm #countdown .cd-bob{animation:none!important}
+@media (prefers-reduced-motion:reduce){
+  #countdown .cd-rule,#countdown .cd-lab{transform:none;opacity:1;transition:none}
+  #countdown .cd-bob{animation:none!important}}

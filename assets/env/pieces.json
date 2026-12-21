@@ -1,0 +1,147 @@
+{
+ "canvas": {
+  "w": 1080,
+  "h": 1921
+ },
+ "body": {
+  "x": 70,
+  "y": 400,
+  "w": 940,
+  "h": 1120
+ },
+ "hinge": {
+  "y": 400,
+  "x0": 70,
+  "x1": 1010,
+  "note": "flap rotates about this horizontal line (transform-origin at its top edge for flap_out / bottom edge for flap_in)"
+ },
+ "flap_tip_closed": {
+  "x": 540,
+  "y": 1000
+ },
+ "seal_centre": {
+  "x": 540,
+  "y": 985,
+  "diameter": 300
+ },
+ "light": {
+  "note": "single soft key light from upper-left; shadows fall to lower-right"
+ },
+ "draw_order_closed": [
+  "env_shadow",
+  "env_back",
+  "env_pocket",
+  "env_flap_shadow",
+  "env_flap_out",
+  "seal_shadow",
+  "seal"
+ ],
+ "draw_order_open": [
+  "env_shadow",
+  "env_flap_in (above hinge, behind back)",
+  "env_back",
+  "card",
+  "env_pocket"
+ ],
+ "pieces": {
+  "env_shadow.webp": {
+   "x": 0,
+   "y": 330,
+   "w": 1080,
+   "h": 1300,
+   "bytes": 8462,
+   "note": "soft ground shadow of the envelope body on the sky; draw under env_back."
+  },
+  "env_back.webp": {
+   "x": 70,
+   "y": 400,
+   "w": 940,
+   "h": 1120,
+   "bytes": 133736
+  },
+  "env_pocket.webp": {
+   "x": 70,
+   "y": 400,
+   "w": 940,
+   "h": 1120,
+   "bytes": 184706
+  },
+  "env_flap_out.webp": {
+   "x": 70,
+   "y": 400,
+   "w": 940,
+   "h": 660,
+   "bytes": 88706,
+   "note": "closed flap (outside face). hinge = top edge of image (y=400); tip (rounded) near y=1000."
+  },
+  "env_flap_shadow.webp": {
+   "x": 70,
+   "y": 400,
+   "w": 940,
+   "h": 700,
+   "bytes": 16748,
+   "note": "shadow the closed flap casts on the pocket; fade out as the flap lifts. Draw between env_pocket and env_flap_out."
+  },
+  "env_pocket_shadow.webp": {
+   "x": 70,
+   "y": 400,
+   "w": 940,
+   "h": 1120,
+   "bytes": 10964,
+   "note": "extra: shadow the pocket edge casts upward into the opening; draw ABOVE the card, below env_pocket (it is transparent over the pocket)."
+  },
+  "env_flap_in.webp": {
+   "x": 70,
+   "y": -240,
+   "w": 940,
+   "h": 660,
+   "bytes": 78372,
+   "note": "flap opened 180deg about the hinge: image is already drawn pointing UP (hinge along the BOTTOM edge of the image, y=400 on canvas, tip at top, y=-240+~20). x,y is the open-pose position; y is negative (extends above the viewport)."
+  },
+  "seal.webp": {
+   "x": 330,
+   "y": 775,
+   "w": 420,
+   "h": 420,
+   "bytes": 15342
+  },
+  "seal_shadow.webp": {
+   "x": 330,
+   "y": 775,
+   "w": 420,
+   "h": 420,
+   "bytes": 11348,
+   "note": "shadow of the seal on the paper; cut out under the seal; fade when it cracks."
+  },
+  "card.webp": {
+   "x": 110,
+   "y": 300,
+   "w": 860,
+   "h": 1180,
+   "bytes": 148486,
+   "note": "default x,y is a suggestion (card centred, top 100px above the body); the page positions it. Blank: gold double rule inset 44/52px."
+  },
+  "pearl_1.webp": {
+   "x": 0,
+   "y": 0,
+   "w": 64,
+   "h": 64,
+   "bytes": 1888
+  },
+  "pearl_2.webp": {
+   "x": 0,
+   "y": 0,
+   "w": 64,
+   "h": 64,
+   "bytes": 1842
+  },
+  "pearl_3.webp": {
+   "x": 0,
+   "y": 0,
+   "w": 64,
+   "h": 64,
+   "bytes": 1892
+  }
+ },
+ "total_bytes": 742156
+}

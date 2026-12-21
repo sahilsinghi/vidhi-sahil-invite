@@ -1,0 +1,172 @@
+/* Vidhi weds Sahil - sealed envelope opening + hero (sample) */
+:root{
+  --sky:#dcebf9; --blush:#f7e4dd; --olive:#556017; --brown:#7a4a2a;
+  --indigo:#41669f; --rose:#b8405e; --gold:#b8934a;
+  --serif:'Cormorant Garamond','Cardo','Playfair Display',Georgia,'Times New Roman',serif;
+  --caps:'Cinzel','Cormorant SC','Cardo','Cormorant Garamond',Georgia,serif;
+  --script:'Pinyon Script','Great Vibes','Cormorant Garamond',Georgia,cursive;
+  --stageW:min(100vw,56.25vh);
+  --s:.4px; --ox:0px; --oy:0px; --fs:.4px;
+}
+@supports (height:1svh){ :root{ --stageW:min(100vw,56.25svh);} }
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--sky);-webkit-text-size-adjust:100%;text-size-adjust:100%}
+.t,#cue,#prompt,#fallback{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{font-family:var(--serif);color:var(--brown);background:var(--sky);min-height:100vh;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+html.locked,html.locked body{overflow:hidden;height:100%;overscroll-behavior:none;touch-action:none}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+img{display:block;-webkit-user-drag:none;user-select:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+
+/* soft blurred watercolour surround (visible beside the column on desktop) */
+#surround{position:fixed;inset:-4%;z-index:0;background:
+  linear-gradient(180deg,rgba(220,235,249,.35),rgba(247,228,221,.55)),
+  url(assets/hero_plate.webp) 50% 0/ cover;filter:blur(26px) saturate(1.08);transform:scale(1.08)}
+
+#page{position:relative;z-index:1;width:var(--stageW);margin:0 auto;background:var(--sky);box-shadow:0 0 70px rgba(65,102,159,.22)}
+#hero{position:relative;width:100%;height:100vh;height:100svh;overflow:hidden;overflow:clip;isolation:isolate;background:var(--sky)}
+.fill{position:absolute;inset:0}
+
+/* sky: top of the plate, stretched, so the opening shows clean watercolour sky only */
+#sky{background:url(assets/hero_plate.webp) 50% 0/auto calc(100% * 3) no-repeat,var(--sky);
+  background-size:auto calc(var(--H,844px) * 3.0);}
+#sky::after{content:"";position:absolute;inset:0;background:
+  radial-gradient(120% 60% at 50% 100%,rgba(247,228,221,.85),rgba(247,228,221,0) 70%),
+  radial-gradient(90% 45% at 50% 0%,rgba(255,255,255,.35),rgba(255,255,255,0) 70%)}
+
+/* design-canvas positioned layers (1080 x 1921) */
+.dl{position:absolute;left:calc(var(--ox) + var(--x) * var(--s));top:calc(var(--oy) + var(--y) * var(--s));
+  width:calc(var(--w) * var(--s));height:calc(var(--h) * var(--s))}
+#plateG{opacity:0;will-change:transform,opacity}
+#plate{position:absolute;left:var(--ox);top:var(--oy);width:calc(1080 * var(--s));height:calc(1921 * var(--s));max-width:none}
+.lamp{position:absolute;width:calc(110 * var(--s));height:calc(110 * var(--s));margin:calc(-55 * var(--s)) 0 0 calc(-55 * var(--s));
+  left:calc(var(--ox) + var(--x) * var(--s));top:calc(var(--oy) + var(--y) * var(--s));border-radius:50%;
+  background:radial-gradient(circle,rgba(255,226,160,.62) 0,rgba(255,206,120,.28) 38%,rgba(255,200,110,0) 68%);
+  mix-blend-mode:screen;animation:lamp 5.2s ease-in-out infinite;animation-delay:var(--d,0s)}
+@keyframes lamp{0%,100%{opacity:.45;transform:scale(.92)}50%{opacity:1;transform:scale(1.08)}}
+.glint{position:absolute;width:calc(22 * var(--s));height:calc(22 * var(--s));margin:calc(-11 * var(--s)) 0 0 calc(-11 * var(--s));
+  left:calc(var(--ox) + var(--x) * var(--s));top:calc(var(--oy) + var(--y) * var(--s));opacity:0;
+  animation:glint 4.6s ease-in-out infinite;animation-delay:var(--d,0s)}
+.glint::before,.glint::after{content:"";position:absolute;left:50%;top:50%;background:linear-gradient(90deg,transparent,#fff,transparent);border-radius:2px}
+.glint::before{width:100%;height:1.5px;transform:translate(-50%,-50%)}
+.glint::after{width:1.5px;height:100%;background:linear-gradient(180deg,transparent,#fff,transparent);transform:translate(-50%,-50%)}
+@keyframes glint{0%,60%,100%{opacity:0;transform:scale(.3) rotate(0)}72%{opacity:.95;transform:scale(1) rotate(20deg)}86%{opacity:0;transform:scale(.4) rotate(40deg)}}
+
+/* flora, pinned to the stage's top corners */
+.fl{position:absolute;top:0;pointer-events:none;will-change:transform}
+#flBou{left:0;transform-origin:0 0}
+#flPalm{right:0;transform-origin:100% 0}
+#bou,#palm{display:block;max-width:none;will-change:transform}
+/* size from the first paint (JS later sets the exact same value inline): 660 and 290 design px at the flora scale */
+#bou{width:calc(660 * min(max(var(--stageW) / 1080, 100vh / 1921), var(--stageW) / 900))}
+#palm{width:calc(290 * min(max(var(--stageW) / 1080, 100vh / 1921), var(--stageW) / 900))}
+@supports (height:1svh){#bou{width:calc(660 * min(max(var(--stageW) / 1080, 100svh / 1921), var(--stageW) / 900))}#palm{width:calc(290 * min(max(var(--stageW) / 1080, 100svh / 1921), var(--stageW) / 900))}}
+#bou{transform-origin:0 0}
+#palm{transform-origin:100% 0}
+
+/* ---------- envelope (lit image layers, see assets/env) ---------- */
+#intro{position:absolute;inset:0;opacity:0;transition:opacity .7s ease;z-index:5}
+#intro.ready{opacity:1}
+#intro.gone{display:none}
+#camera,#floatG,#envG,#scene{position:absolute;inset:0}
+#camera{transform-origin:0 0;will-change:transform}
+#floatG,#envG{will-change:transform}
+#scene img{position:absolute;inset:0;width:100%;height:100%;display:block;max-width:none}
+#scene .dl{pointer-events:none}
+#envShadow{pointer-events:none;will-change:transform,opacity;}
+#envShadow img{position:absolute;inset:0;width:100%;height:100%}
+#back{z-index:1}
+#cardClip{z-index:3;pointer-events:none}
+#cardG{opacity:0;will-change:transform,opacity;transform-origin:50% 60%;filter:drop-shadow(0 8px 12px rgba(70,40,40,.22))}
+#cardG #cardMono{position:absolute;height:auto}
+#gapShade{z-index:2;opacity:0;pointer-events:none;will-change:opacity;background:linear-gradient(180deg,rgba(24,10,18,.96),rgba(44,22,32,.88) 60%,rgba(60,34,44,.8))}
+#pocketShadow{z-index:3;will-change:transform,opacity}
+#pocket{z-index:4;will-change:transform,opacity}
+#flapShadow{z-index:5;transform-origin:50% 0;will-change:transform,opacity}
+#flapWrap{z-index:6;pointer-events:none;will-change:transform,opacity}
+/* the fold is a flat 2D fake (no perspective, preserve-3d or backface-visibility: iOS Safari drops or flattens those mid-fold): app.js scales #flap on Y about the hinge
+   (cos of the fold angle) and swaps the two faces by opacity at 90 deg. Past 90 the flap is moved up above the hinge, inner face upright. */
+#flap{transform-origin:50% 0;will-change:transform}
+#flap .face{position:absolute;inset:0}
+#flap .in{opacity:0}
+#flap .shade{position:absolute;inset:0;pointer-events:none;opacity:0;
+  -webkit-mask-size:100% 100%;mask-size:100% 100%;background:linear-gradient(180deg,rgba(60,25,30,.9),rgba(60,25,30,.55))}
+#sweep{z-index:7;overflow:hidden;-webkit-mask-size:100% 100%;mask-size:100% 100%;pointer-events:none}
+#sweep i,#sealSheenWrap i{position:absolute;top:-10%;bottom:-10%;left:0;width:34%;opacity:0;
+  background:linear-gradient(100deg,rgba(255,248,230,0),rgba(255,246,226,.55) 50%,rgba(255,248,230,0));
+  transform:translateX(-120%) skewX(-16deg);animation:sweep 6s ease-in-out infinite;animation-delay:1.2s;mix-blend-mode:soft-light}
+#sealSheenWrap{position:absolute;inset:0;overflow:hidden;-webkit-mask-size:100% 100%;mask-size:100% 100%}
+#sealSheenWrap i{width:46%;background:linear-gradient(100deg,rgba(255,255,255,0),rgba(255,240,240,.9) 50%,rgba(255,255,255,0));animation-delay:1.55s;mix-blend-mode:screen}
+@keyframes sweep{0%{opacity:0;transform:translateX(-120%) skewX(-16deg)}4%{opacity:1}28%{opacity:1;transform:translateX(330%) skewX(-16deg)}32%,100%{opacity:0;transform:translateX(330%) skewX(-16deg)}}
+#sealG{position:absolute;pointer-events:none}   /* a child of the flap's outer face; its box is set in percent by app.js */
+#sealLift{position:absolute;left:-14%;top:-10%;width:128%;height:128%;border-radius:50%;opacity:0;pointer-events:none;will-change:transform,opacity;
+  background:radial-gradient(closest-side,rgba(40,12,22,.62),rgba(40,12,22,.30) 58%,rgba(40,12,22,0))}
+#sealShadow{position:absolute;pointer-events:none;will-change:transform,opacity}
+#sealShadow img{position:absolute;inset:0;width:100%;height:100%}
+#seal{position:absolute;inset:0;width:100%;height:100%;border-radius:50%;pointer-events:auto;touch-action:manipulation;will-change:transform}
+#seal:disabled{cursor:default}
+#seal:focus-visible{outline:3px solid var(--indigo);outline-offset:4px}
+#sealBody{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
+#sealBody img{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
+#prompt{position:absolute;left:0;right:0;text-align:center;font-family:var(--serif);font-style:italic;font-weight:500;
+  font-size:clamp(20px,5.6vw,27px);letter-spacing:.02em;color:var(--brown);text-shadow:0 1px 0 rgba(255,255,255,.6);pointer-events:none;will-change:opacity}
+#prompt::after{content:"";display:block;width:34px;height:1px;margin:10px auto 0;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+#fallback{position:absolute;top:56%;left:50%;transform:translateX(-50%);z-index:12;padding:13px 26px;min-height:46px;border-radius:30px;
+  background:linear-gradient(180deg,#c8506e,#a8344f);color:#fff7f2;font-family:var(--serif);font-style:italic;font-size:19px;letter-spacing:.03em;
+  box-shadow:0 4px 14px rgba(120,30,60,.35),inset 0 1px 0 rgba(255,255,255,.35)}
+#fallback[hidden]{display:none}
+.cv{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}
+#fxF{z-index:11}
+
+/* ---------- hero art + live text ---------- */
+#art{position:absolute;inset:0;pointer-events:none}
+#mono{will-change:transform;opacity:0}
+.rise{opacity:0;will-change:transform,opacity}
+.names,.venue{position:absolute;inset:0;margin:0}
+.t{position:absolute;white-space:nowrap;line-height:1;
+  left:calc(var(--ox) + var(--x,0) * var(--s));top:calc(var(--oy) + var(--y,0) * var(--s));
+  font-size:calc(var(--fz,40) * var(--s));letter-spacing:calc(var(--ls,0) * var(--s))}
+.tV,.tS{font-family:var(--caps);font-weight:500;color:var(--olive)}
+.tW{font-family:var(--script);color:var(--brown)}
+.venue .t{font-family:'Cormorant Garamond','Cormorant SC','Cardo',Georgia,serif;font-weight:500;color:var(--brown)}
+.names.rise{opacity:1}
+#rule{opacity:0}
+#cue{position:absolute;left:0;right:0;bottom:calc(14px + env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center;z-index:6;opacity:0;pointer-events:none;
+  font-family:var(--caps);font-size:12px;font-weight:600;letter-spacing:.38em;text-indent:.38em;color:#5a3418;text-shadow:0 0 8px rgba(255,255,255,.7),0 0 2px rgba(255,255,255,.6)}
+#cue i{display:block;width:1.5px;height:26px;margin:7px 0 0;background:linear-gradient(180deg,#7a5a22,transparent);transform-origin:50% 0;animation:cue 2.4s ease-in-out infinite}
+@keyframes cue{0%{transform:scaleY(0);opacity:0}40%{transform:scaleY(1);opacity:1}100%{transform:scaleY(1) translateY(10px);opacity:0}}
+
+#intro{z-index:5}#art{z-index:6}
+
+/* sound toggle */
+#sound{position:fixed;z-index:30;width:46px;height:46px;min-width:44px;min-height:44px;border-radius:50%;
+  right:calc(max(0px,(100vw - var(--stageW)) / 2) + 12px + env(safe-area-inset-right));bottom:calc(12px + env(safe-area-inset-bottom));
+  background:radial-gradient(circle at 35% 28%,#fff8f0,#f7e4dd 60%,#ecc9c4);
+  border:1px solid rgba(184,147,74,.85);box-shadow:0 3px 10px rgba(80,50,60,.25),inset 0 1px 0 #fff;color:var(--indigo)}
+#sound svg{width:24px;height:24px;display:block;margin:auto}
+#sound .slash{opacity:0;transition:opacity .25s}
+#sound[aria-pressed="false"] .slash{opacity:1}
+#sound[aria-pressed="false"] .wave{opacity:.35}
+/* tucks to the edge (a small tab stays tappable) only while it would sit on top of text, a tile or a control */
+#sound{transition:transform .3s cubic-bezier(.22,.61,.36,1),opacity .3s}
+#sound.tuck{transform:translateX(var(--tx,calc(100% - 3px)));opacity:.9}
+#sound.tuck::before{content:"";position:absolute;left:-10px;top:-6px;bottom:-6px;width:30px}
+#sound.gone{opacity:0;pointer-events:none}
+#sound:focus-visible{transform:none;opacity:1;pointer-events:auto}
+#sound:focus-visible,#fallback:focus-visible{outline:2px solid var(--indigo);outline-offset:3px}
+
+#sections{position:relative}
+#sections>.sec:empty{display:none}
+
+html.frozen *,html.frozen *::before,html.frozen *::after{animation-play-state:paused !important}
+/* loops pause when the tab is hidden or the hero is scrolled off */
+html.paused .lamp,html.paused .glint,html.hero-off .lamp,html.hero-off .glint{animation-play-state:paused}
+html.rm .lamp,html.rm .glint,html.rm #cue i{animation:none}
+html.rm .glint{opacity:0}
+
+#title{outline:none}
+
+/* the column fills the screen (set by app.js layout()): the blurred surround and the column's side shadow are completely covered, so they are not rendered (a 26px blur over 116% of the screen is repainted on every scrolled frame otherwise) */
+html.stage-full #surround{display:none}
+html.stage-full #page{box-shadow:none}

@@ -1,0 +1,44 @@
+/* Kindly RSVP. All sizes in design px (1u = --u), floored in rem so user text size is honoured. */
+#rsvp.rsvp-sec{background:#ecf4fc;position:relative}
+#rsvp .rsvp-art{position:absolute;left:0;right:0;top:0;width:100%;aspect-ratio:1080/380;
+  background:url(assets/rsvp_top.webp) center top/100% 100% no-repeat;pointer-events:none}
+#rsvp .rsvp-in{position:relative;display:flex;flex-direction:column;align-items:center;
+  padding:calc(185 * var(--u)) calc(70 * var(--u)) calc(70 * var(--u))}
+
+#rsvp .rsvp-h{font-family:var(--caps);font-weight:500;color:var(--olive);text-transform:uppercase;margin:0;
+  font-size:max(1.05rem,calc(70 * var(--u)));letter-spacing:.3em;text-indent:.3em;line-height:1.2;overflow-wrap:anywhere}
+#rsvp .rsvp-line{font-family:'Cardo','Cormorant Garamond',Georgia,'Times New Roman',serif;font-weight:400;color:var(--brown);
+  margin:calc(16 * var(--u)) 0 0;font-size:max(1rem,calc(42 * var(--u)));line-height:1.35;text-wrap:balance}
+#rsvp .rsvp-contact{margin-top:calc(78 * var(--u));display:flex;flex-direction:column;align-items:center;
+  font-family:'Cardo','Cormorant Garamond',Georgia,'Times New Roman',serif;color:var(--olive)}
+#rsvp .rsvp-name{margin:0;font-weight:700;font-size:max(1.1rem,calc(54 * var(--u)));line-height:1.25;letter-spacing:.005em}
+#rsvp .rsvp-num{margin:calc(-6 * var(--u)) 0 0;font-size:max(1.15rem,calc(54 * var(--u)));line-height:1.2;
+  font-variant-numeric:lining-nums tabular-nums}
+#rsvp .rsvp-num a{color:var(--olive);display:inline-flex;align-items:center;justify-content:center;min-height:48px;min-width:48px;
+  padding:0 .35em;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em;
+  text-decoration-color:rgba(184,147,74,.3);transition:text-decoration-color .25s,color .25s;-webkit-tap-highlight-color:rgba(85,96,23,.12)}
+#rsvp .rsvp-num a:hover,#rsvp .rsvp-num a:focus-visible{text-decoration-color:var(--gold);color:#3f4811}
+#rsvp .rsvp-wavew{margin-top:calc(70 * var(--u));width:calc(312 * var(--u));min-width:150px;max-width:90%}
+#rsvp .rsvp-wave{width:100%;aspect-ratio:357/51;background:url(assets/rsvp_wave.webp) center/100% 100% no-repeat}
+/* the wave breathes very slightly once the section is revealed */
+#rsvp .rsvp-wave.in{animation:rsvpWave 9s ease-in-out 1s infinite alternate}
+@keyframes rsvpWave{from{transform:translate3d(calc(-8 * var(--u)),0,0)}to{transform:translate3d(calc(8 * var(--u)),0,0)}}
+#rsvp .rsvp-wave.off,html.paused #rsvp .rsvp-wave{animation-play-state:paused}
+html.rm #rsvp .rsvp-wave.in{animation:none}
+@media (prefers-reduced-motion:reduce){#rsvp .rsvp-wave.in{animation:none}}
+
+/* heading letters rise in turn (reveal.js sets --i on each letter) */
+#rsvp .rsvp-h>span{display:inline-block;transition-delay:calc(var(--rd,0s) + var(--i,0) * .06s)}
+/* gold underline sweeps in once, then one soft shimmer passes over the number */
+#rsvp .rsvp-ph{position:relative;display:inline-block;overflow:hidden;padding-bottom:.12em}
+#rsvp .rsvp-ph::after{content:"";position:absolute;left:0;right:0;bottom:.05em;height:2px;background:var(--gold);
+  transform:scaleX(0);transform-origin:0 50%;transition:transform 1.1s cubic-bezier(.65,0,.25,1) 1s}
+#rsvp .rsvp-ph::before{content:"";position:absolute;top:0;bottom:0;left:0;width:45%;pointer-events:none;
+  background:linear-gradient(100deg,rgba(255,255,255,0),rgba(255,248,220,.75),rgba(255,255,255,0));
+  transform:translate3d(-130%,0,0);transition:transform 1.3s ease-in-out 2.3s}
+#rsvp .rsvp-contact.in .rsvp-ph::after{transform:scaleX(1)}
+#rsvp .rsvp-contact.in .rsvp-ph::before{transform:translate3d(330%,0,0)}
+#rsvp .rsvp-num a:hover .rsvp-ph::after,#rsvp .rsvp-num a:focus-visible .rsvp-ph::after{transform:scaleX(1)}
+html.rm #rsvp .rsvp-ph::after{transform:scaleX(1);transition:none}
+html.rm #rsvp .rsvp-ph::before{display:none}
+@media (prefers-reduced-motion:reduce){#rsvp .rsvp-ph::after{transform:scaleX(1);transition:none}#rsvp .rsvp-ph::before{display:none}}

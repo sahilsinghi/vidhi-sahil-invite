@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Vidhi weds Sahil</title>
+<meta name="description" content="Vidhi &amp; Sahil invite you to celebrate their wedding, 27–28 January 2027, InterContinental Chennai Mahabalipuram Resort.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Vidhi weds Sahil">
+<meta property="og:description" content="Vidhi &amp; Sahil invite you to celebrate their wedding, 27–28 January 2027, InterContinental Chennai Mahabalipuram Resort.">
+<!-- og:image left out on purpose: it needs an absolute URL on the final hosting domain (add <meta property="og:image" content="https://DOMAIN/assets/favicon-180.png"> or a proper share image then). -->
+<meta name="theme-color" content="#dcebf9">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="apple-touch-icon" href="assets/favicon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- first-screen art: the closed envelope. Same URLs and fetch mode as the JS preloader in app.js, so each file is fetched once. -->
+<link rel="preload" as="image" href="assets/env/env_back.webp" type="image/webp">
+<link rel="preload" as="image" href="assets/env/env_pocket.webp" type="image/webp">
+<link rel="preload" as="image" href="assets/env/env_flap_out.webp" type="image/webp">
+<link rel="preload" as="image" href="assets/env/seal.webp" type="image/webp">
+<!-- fonts actually used (checked with computed styles), plus the weights the wardrobe and destination sections need (Cinzel 400 headings, Cormorant Garamond 700 resort name) -->
+<link href="https://fonts.googleapis.com/css2?family=Cardo:ital,wght@0,400;0,700;1,400&family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Cormorant+SC:wght@500&family=Pinyon+Script&family=Playfair+Display:wght@400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="sections/_shared/base.css">
+<link rel="stylesheet" href="sections/celebrations/section.css">
+<link rel="stylesheet" href="sections/wardrobe/section.css">
+<link rel="stylesheet" href="sections/rsvp/section.css">
+<link rel="stylesheet" href="sections/countdown/section.css">
+<link rel="stylesheet" href="sections/destination/section.css">
+<noscript><style>
+  #intro,#fallback,#cue{display:none!important}
+  html.locked,html.locked body{overflow:auto!important;height:auto!important;touch-action:auto!important}
+  #plateG,.rise,#mono,#rule{opacity:1!important}
+</style></noscript>
+</head>
+<body>
+<div id="surround" aria-hidden="true"></div>
+
+<main id="page">
+  <section id="hero" aria-label="Vidhi weds Sahil">
+    <h1 class="sr-only" id="title" tabindex="-1">Vidhi weds Sahil</h1>
+    <div id="live" class="sr-only" role="status" aria-live="polite"></div>
+
+    <div id="sky" class="fill" aria-hidden="true"></div>
+
+    <div id="plateG" class="fill" aria-hidden="true">
+      <img id="plate" data-src="assets/hero_plate.webp" alt="" decoding="async" fetchpriority="low">
+      <div id="lamps"></div>
+      <div id="glints"></div>
+    </div>
+
+    <div id="flora" aria-hidden="true">
+      <div class="fl" id="flBou"><img id="bou" data-src="assets/bou.webp" alt="" decoding="async"></div>
+      <div class="fl" id="flPalm"><img id="palm" data-src="assets/palm.webp" alt="" decoding="async"></div>
+    </div>
+
+    <div id="intro">
+      <div id="camera" class="fill">
+        <div id="floatG" class="fill">
+          <canvas id="fxB" class="cv" aria-hidden="true"></canvas>
+          <div id="envG" class="fill">
+            <div id="envShadow" class="dl" aria-hidden="true"></div>
+            <div id="scene" class="fill">
+              <div id="back" class="dl" aria-hidden="true"></div>
+              <div id="gapShade" class="dl" aria-hidden="true"></div>
+              <div id="cardClip" class="fill" aria-hidden="true"><div id="cardG" class="dl"></div></div>
+              <div id="pocketShadow" class="dl" aria-hidden="true"></div>
+              <div id="pocket" class="dl" aria-hidden="true"></div>
+              <div id="flapShadow" class="dl" aria-hidden="true"></div>
+              <div id="flapWrap" class="fill" aria-hidden="true">
+                <div id="flap" class="dl">
+                  <div class="face out" id="flapOut"><div class="shade" id="shadeOut"></div>
+                  <div id="sealG">
+                    <div id="sealLift"></div>
+                    <div id="sealShadow"></div>
+                    <button id="seal" type="button" aria-label="Open invitation" disabled>
+                      <span id="sealBody"><span id="sealSheenWrap"><i id="sealSheen"></i></span></span>
+                    </button>
+                  </div>
+                </div>
+                  <div class="face in" id="flapIn"><div class="shade" id="shadeIn"></div></div>
+                </div>
+              </div>
+              <div id="sweep" class="dl" aria-hidden="true"><i></i></div>
+              <canvas id="fxF" class="cv" aria-hidden="true"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p id="prompt" aria-hidden="true">Tap the seal to open</p>
+      <button id="fallback" type="button" hidden>Open invitation</button>
+    </div>
+
+    <div id="art" inert aria-hidden="true">
+      <img id="mono" class="dl" data-src="assets/mono.webp" alt="Monogram of Vidhi and Sahil" style="--x:335;--y:290;--w:390;--h:325">
+      <p class="names" aria-hidden="true">
+        <span class="t rise tV" id="tVidhi" data-x="146" data-base="727" data-w="278" data-cap="51">VIDHI</span>
+        <span class="t rise tW" id="tWeds" data-x="469" data-base="716" data-w="159">weds</span>
+        <span class="t rise tS" id="tSahil" data-x="655" data-base="727" data-w="278" data-cap="51">SAHIL</span>
+      </p>
+      <img id="rule" class="dl" data-src="assets/rule.webp" alt="" style="--x:305;--y:770;--w:470;--h:65">
+      <p class="venue rise" id="venue"><span class="t" id="v1" data-x="225.5" data-base="903" data-w="629" data-cap="24">INTERCONTINENTAL,</span> <span class="t" id="v2" data-x="260" data-base="956" data-w="560" data-cap="24">MAHABALIPURAM</span></p>
+    </div>
+
+    <div id="cue" aria-hidden="true">SCROLL<i></i></div>
+  </section>
+
+  <div id="sections" inert aria-hidden="true">
+    <section id="celebrations" class="sec" data-charm="celebrations" aria-label="The Celebrations"></section>
+    <section id="wardrobe"     class="sec" data-charm="wardrobe"     aria-label="Wardrobe Planner"></section>
+    <section id="rsvp"         class="sec" data-charm="rsvp"         aria-label="RSVP"></section>
+    <section id="countdown"    class="sec" aria-label="Countdown"></section>
+    <section id="destination"  class="sec" data-charm="destination"  aria-label="The Destination"></section>
+  </div>
+</main>
+
+<button id="sound" type="button" aria-label="Sound" aria-pressed="true" title="Sound on or off">
+  <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M9 17.5V6.5l9-2v11"/><ellipse cx="6.8" cy="17.6" rx="2.6" ry="2" fill="currentColor"/><ellipse cx="15.8" cy="15.6" rx="2.6" ry="2" fill="currentColor"/>
+    <path class="slash" d="M3.5 3.5l17 17" stroke="#b8934a" stroke-width="2"/>
+  </svg>
+</button>
+
+<script src="sound.js"></script>
+<script src="wind.js"></script>
+<script defer src="sections/_shared/shared.js"></script>
+<script defer src="sections/celebrations/section.js"></script>
+<script defer src="sections/wardrobe/section.js"></script>
+<script defer src="sections/rsvp/section.js"></script>
+<script defer src="sections/countdown/section.js"></script>
+<script defer src="sections/destination/section.js"></script>
+<script defer src="sections/_shared/parallax.js"></script>
+<script defer src="sections/_shared/reveal.js"></script>
+<script defer src="fx/petals/petals.js"></script>
+<script defer src="app.js"></script>
+</body>
+</html>

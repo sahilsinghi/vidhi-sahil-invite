@@ -1,0 +1,132 @@
+/* The Destination + footer. Design px via --u (1u = 1 design px); text floors in rem so user text size is honoured.
+   Background = painted sky (top, palms pinned) over a stretchable strip, so the section can grow with bigger text. */
+#destination.dst-sec{position:relative;background-color:#f6fafc;
+  background-image:url(assets/dest_sky_top.webp),url(assets/dest_sky_plate.webp);
+  background-position:center top,0 calc(400 * var(--u));background-size:100% auto,100% auto;background-repeat:no-repeat,repeat-y;
+  --dst-serif:'Cardo','Cormorant Garamond',Georgia,'Times New Roman',serif}
+#destination .dst-in{container-type:inline-size;position:relative;display:flex;flex-direction:column;align-items:center;padding-top:calc(175 * var(--u))}
+
+/* heading + shell rule */
+#destination .dst-h{margin:0;padding:0 calc(40 * var(--u));font-weight:400;max-width:100%}
+#destination .dst-t{display:block;font-family:var(--caps);font-weight:600;color:var(--brown);text-transform:uppercase;
+  font-size:max(.85rem,calc(40 * var(--u)));letter-spacing:.24em;line-height:1.35;text-align:center;text-wrap:balance;margin-right:-.24em}
+/* never let the longest word break: cap the size by the width (DESTINATION is about 9.2em wide with its spacing) */
+@supports (width:1cqw){#destination .dst-t{font-size:min(max(.85rem,calc(40 * var(--u))),calc((100cqw - 80 * var(--u)) / 10.6))}}
+#destination .dst-rule{width:calc(485 * var(--u));min-width:9rem;max-width:84%;height:auto;aspect-ratio:485/60;margin-top:calc(8 * var(--u))}
+
+/* medallion (static box #dest-pin; keep the space around it free for the charm thread) */
+#destination .dst-pinzone{width:100%;display:flex;justify-content:center;padding:calc(62 * var(--u)) 0 calc(20 * var(--u))}
+#destination .dst-pin{position:relative;width:calc(300 * var(--u));aspect-ratio:300/410}
+#destination .dst-glow{position:absolute;left:-30%;right:-30%;top:-8%;bottom:-6%;pointer-events:none;
+  background:radial-gradient(ellipse 50% 50% at 50% 52%,rgba(255,255,255,.55),rgba(255,255,255,.22) 55%,rgba(255,255,255,0) 100%)}
+#destination .dst-pin-img{position:relative;display:block;width:100%;height:100%;will-change:auto;
+  filter:drop-shadow(0 calc(10 * var(--u)) calc(14 * var(--u)) rgba(80,100,130,.18))}
+#destination .dst-ground{position:absolute;left:50%;bottom:calc(-26 * var(--u));width:calc(190 * var(--u));height:calc(40 * var(--u));
+  transform:translateX(-50%);pointer-events:none}
+#destination .dst-ground i{position:absolute;left:50%;top:50%;display:block;border-radius:50%;transform:translate(-50%,-50%)}
+#destination .dst-shadow{width:42%;height:34%;background:radial-gradient(closest-side,rgba(70,90,120,.34),rgba(70,90,120,0));opacity:.9}
+#destination .dst-rip{width:100%;height:100%;border:1.5px solid rgba(184,147,74,.55);opacity:0;transform:translate(-50%,-50%) scale(.2)}
+
+/* armed (non-reduced motion): hidden until the medallion is on screen */
+#destination.dst-armed .dst-pin-img,#destination.dst-armed .dst-shadow{opacity:0}
+#destination.pin-go .dst-pin-img{opacity:1;animation:dstDrop 1.25s cubic-bezier(.22,.9,.3,1) backwards,dstFloat 5.4s ease-in-out 1.25s infinite alternate}
+#destination.pin-go .dst-shadow{opacity:.9;animation:dstShadowIn 1.25s ease-out backwards,dstBreath 5.4s ease-in-out 1.25s infinite alternate}
+#destination.pin-go .dst-rip.r1{animation:dstRip 2.2s cubic-bezier(.2,.6,.3,1) .85s 1 backwards}
+#destination.pin-go .dst-rip.r2{animation:dstRip 2.2s cubic-bezier(.2,.6,.3,1) 1.25s 1 backwards}
+@keyframes dstDrop{0%{opacity:0;transform:translate3d(0,calc(-34 * var(--u)),0)}55%{opacity:1}78%{transform:translate3d(0,calc(5 * var(--u)),0)}100%{opacity:1;transform:translate3d(0,0,0)}}
+@keyframes dstFloat{from{transform:translate3d(0,0,0)}to{transform:translate3d(0,-5px,0)}}
+@keyframes dstShadowIn{0%{opacity:0;transform:translate(-50%,-50%) scale(.4)}70%{opacity:.9}100%{opacity:.9;transform:translate(-50%,-50%) scale(1)}}
+@keyframes dstBreath{from{transform:translate(-50%,-50%) scale(1);opacity:.9}to{transform:translate(-50%,-50%) scale(.82);opacity:.6}}
+@keyframes dstRip{0%{opacity:0;transform:translate(-50%,-50%) scale(.2)}18%{opacity:.7}100%{opacity:0;transform:translate(-50%,-50%) scale(1.5)}}
+
+/* resort name + address */
+#destination .dst-name{margin:0;padding:0 calc(40 * var(--u));font-family:var(--dst-serif);font-weight:700;color:var(--brown);
+  font-size:max(1.5rem,calc(72 * var(--u)));line-height:1.12;letter-spacing:.003em;text-wrap:balance}
+@supports (width:1cqw){#destination .dst-name{font-size:min(max(1.5rem,calc(72 * var(--u))),calc((100cqw - 80 * var(--u)) / 8.7))}}
+#destination .dst-name span{display:block}
+#destination .dst-addr{margin:calc(18 * var(--u)) 0 0;padding:0 calc(60 * var(--u));font-family:var(--dst-serif);font-style:italic;font-weight:400;color:var(--brown);
+  font-size:max(1rem,calc(40 * var(--u)));line-height:1.35;text-wrap:balance}
+@supports (width:1cqw){#destination .dst-addr{font-size:min(max(1rem,calc(40 * var(--u))),calc((100cqw - 120 * var(--u)) / 7.4))}}
+
+/* resort name + address block; the dotted route is anchored to it (as in the approved picture) and sits BEHIND the words */
+#destination .dst-block{position:relative;width:100%;display:flex;flex-direction:column;align-items:center}
+#destination .dst-route{position:absolute;left:0;width:100%;aspect-ratio:1080/410;top:calc(50% - 244 * var(--u));pointer-events:none;z-index:0}
+#destination .dst-route-svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+#destination .dst-name,#destination .dst-addr{position:relative;z-index:1;
+  text-shadow:0 0 .35em #e9f2fa,0 0 .6em #e9f2fa,0 0 .6em #e9f2fa,0 0 1.1em rgba(233,242,250,.95)}
+
+/* button: a real link, plain olive caps + arrow like the approved picture; 48px tap height; the gold hairline below is its affordance */
+#destination .dst-btn{position:relative;z-index:2;display:inline-flex;align-items:center;justify-content:center;gap:.7em;
+  min-height:48px;margin-top:calc(64 * var(--u));padding:.35em 1.1em .35em calc(1.1em + .3em);max-width:calc(100% - 2rem);
+  font-family:var(--caps);font-weight:600;color:#4c5614;text-transform:uppercase;text-decoration:none;
+  font-size:max(.85rem,calc(42 * var(--u)));letter-spacing:.3em;line-height:1.3;text-align:center;border-radius:6px;
+  transition:color .3s,transform .2s,opacity .2s;-webkit-tap-highlight-color:rgba(85,96,23,.12)}
+#destination .dst-btn:hover{color:#394009}
+#destination .dst-btn:active{transform:scale(.97);opacity:.8}
+#destination .dst-btn:focus-visible{outline:3px solid var(--indigo);outline-offset:4px;border-radius:6px}
+#destination .dst-btn-t{margin-right:-.3em}
+#destination .dst-arrow{display:inline-block;font-family:var(--dst-serif);font-weight:700;letter-spacing:0;font-size:1.25em;line-height:1;transform:translate3d(0,0,0)}
+#destination.go .dst-arrow{animation:dstNudge 4.4s ease-in-out 1.2s infinite}
+#destination .dst-btn:hover .dst-arrow{transform:translate3d(.25em,0,0);transition:transform .3s}
+@keyframes dstNudge{0%,62%,100%{transform:translate3d(0,0,0)}74%{transform:translate3d(.38em,0,0)}88%{transform:translate3d(0,0,0)}94%{transform:translate3d(.14em,0,0)}}
+#destination .dst-hair{position:relative;z-index:2;display:block;width:calc(290 * var(--u));min-width:7rem;max-width:70%;height:1.5px;margin-top:calc(-8 * var(--u));overflow:hidden;
+  background:linear-gradient(90deg,rgba(184,147,74,0),rgba(150,108,58,.85) 50%,rgba(184,147,74,0))}
+#destination .dst-hair::after{content:"";position:absolute;top:-1px;bottom:-1px;left:0;width:30%;opacity:0;transform:translate3d(-110%,0,0);
+  background:linear-gradient(90deg,rgba(255,244,205,0),rgba(255,244,205,.95),rgba(255,244,205,0))}
+#destination.go .dst-hair::after{animation:dstHair 6.5s ease-in-out 2s infinite}
+@keyframes dstHair{0%{opacity:0;transform:translate3d(-110%,0,0)}12%{opacity:1}55%{opacity:1}68%,100%{opacity:0;transform:translate3d(380%,0,0)}}
+#destination .dst-help{margin:calc(26 * var(--u)) 0 0;padding:0 calc(50 * var(--u));position:relative;z-index:2;font-family:var(--dst-serif);font-style:italic;font-weight:400;color:#74482a;
+  font-size:max(.85rem,calc(32 * var(--u)));line-height:1.35;text-wrap:balance;
+  text-shadow:0 0 .6em rgba(233,241,249,.9),0 0 .3em rgba(233,241,249,.9)}
+
+/* resort / pool / sea painting: normal-flow picture, top edge already faded; tucks up behind the helper line */
+#destination .dst-resort{position:relative;z-index:1;width:100%;aspect-ratio:1080/961;margin-top:calc(-324 * var(--u));pointer-events:none}
+#destination .dst-resort img{width:100%;height:100%;display:block;opacity:0;transition:opacity .8s ease}
+#destination .dst-resort img.is-in{opacity:1}
+#destination .dst-in>img.dst-rule,#destination .dst-pin-img{max-width:100%}
+
+/* route dots (real circles) + light */
+#destination .dst-dot{transform-box:fill-box;transform-origin:center}
+#destination.dst-armed .dst-dot,#destination.dst-armed .dst-ring{opacity:0}
+#destination.dst-armed.dst-drawn .dst-dot,#destination.dst-armed.dst-drawn .dst-ring{opacity:1}
+#destination .dst-lightbox{position:absolute;left:0;top:0;width:1080px;height:410px;transform-origin:0 0;transform:scale(var(--k,.36));pointer-events:none}
+#destination .dst-lt,#destination .dst-bloom{position:absolute;left:0;top:0;display:block;border-radius:50%;opacity:0;pointer-events:none;will-change:transform,opacity}
+#destination .dst-lt{background:radial-gradient(circle closest-side,#fffdf3 0,rgba(255,248,214,.96) 9%,rgba(255,226,150,.72) 24%,rgba(238,190,92,.30) 52%,rgba(238,190,92,0) 100%)}
+#destination .l0{width:70px;height:70px;margin:-35px 0 0 -35px}
+#destination .l1{width:34px;height:34px;margin:-17px 0 0 -17px}
+#destination .l2{width:24px;height:24px;margin:-12px 0 0 -12px}
+#destination .l3{width:16px;height:16px;margin:-8px 0 0 -8px}
+#destination .dst-bloom{width:64px;height:64px;margin:-32px 0 0 -32px;background:radial-gradient(circle closest-side,rgba(255,240,190,.85) 0,rgba(255,215,130,.4) 45%,rgba(255,215,130,0) 100%)}
+#destination.dst-static .dst-lightbox{display:none}
+
+/* quiet life in the painting: twinkles inside the pool and the sea, breathing glow on the lanterns (opacity + transform only) */
+#destination .dst-fx{position:absolute;inset:0;pointer-events:none}
+#destination .dst-spk{position:absolute;display:block;width:max(7px,calc(20 * var(--u)));aspect-ratio:1;border-radius:50%;opacity:0;transform:translate(-50%,-50%) scale(.3);
+  background:radial-gradient(circle closest-side,#fff 0,rgba(255,255,255,.9) 22%,rgba(255,255,255,.35) 55%,rgba(255,255,255,0) 100%)}
+#destination .dst-lamp{position:absolute;display:block;aspect-ratio:1;border-radius:50%;opacity:0;transform:translate(-50%,-50%);
+  background:radial-gradient(circle closest-side,rgba(255,221,140,.62) 0,rgba(255,205,110,.3) 45%,rgba(255,205,110,0) 100%)}
+#destination.dst-live .dst-spk{animation:dstTwinkle var(--t,3.4s) ease-in-out var(--d,0s) infinite}
+#destination.dst-live .dst-lamp{animation:dstLamp 4.8s ease-in-out var(--d,0s) infinite alternate}
+@keyframes dstTwinkle{0%,100%{opacity:0;transform:translate(-50%,-50%) scale(.3)}40%{opacity:.95;transform:translate(-50%,-50%) scale(1)}60%{opacity:.4;transform:translate(-50%,-50%) scale(.7)}}
+@keyframes dstLamp{from{opacity:.25;transform:translate(-50%,-50%) scale(.92)}to{opacity:.8;transform:translate(-50%,-50%) scale(1.07)}}
+#destination .dst-resort.res-off .dst-spk,#destination .dst-resort.res-off .dst-lamp{animation-play-state:paused}
+
+/* footer credit */
+#destination .dst-foot{position:relative;z-index:2;background:#fdfdfd;display:flex;align-items:center;justify-content:center;
+  min-height:max(calc(56 * var(--u)),2.6rem);padding:.35rem max(.75rem,min(4.5rem,15%)) calc(.35rem + env(safe-area-inset-bottom,0px))}
+#destination .dst-foot p{margin:0;font-family:'Cormorant SC','Cinzel',var(--serif);font-weight:600;color:#6b4228;text-align:center;
+  font-size:max(.8rem,calc(30 * var(--u)));letter-spacing:.05em;line-height:1.3;text-wrap:balance}
+
+/* off-screen / hidden tab: pause every running CSS animation */
+#destination.paused .dst-hair::after,#destination.paused .dst-spk,#destination.paused .dst-lamp,#destination.paused .dst-pin-img,#destination.paused .dst-shadow,#destination.paused .dst-rip,#destination.paused .dst-arrow{animation-play-state:paused}
+
+/* reduced motion: route fully drawn, everything still and visible */
+#destination.dst-static .dst-fx{display:none}
+html.rm #destination *,html.rm #destination *::before{animation:none!important}
+@media (prefers-reduced-motion:reduce){#destination *,#destination *::before{animation:none!important}#destination .dst-btn{transition:none}}
+html.rm #destination .dst-btn{transition:none}
+
+/* shared-reveal wrappers (motion-polish): the info group staggers in; wrapper keeps the original vertical rhythm */
+#destination .dst-info{position:relative;z-index:2;width:100%;display:flex;flex-direction:column;align-items:center}
+#destination .dst-btnw{display:flex;justify-content:center;max-width:100%}
+#destination .dst-resort{transform-origin:50% 40%}

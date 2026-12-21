@@ -1,0 +1,237 @@
+/* The Celebrations. Sizes are design pixels: calc(N * var(--u)), --u = stageW / 1080 (from _shared/base.css).
+   max() floors keep text readable on small phones. Only transform/opacity animate. */
+#celebrations .cel {
+  --c-blush: var(--blush, #f7e4dd);
+  --c-slate: #4f5b63;
+  --c-body: #766949;
+  --c-indigo: var(--indigo, #41669f);
+  --ev: #b0525a;
+  --font-event-title: 'Playfair Display', 'Cormorant Garamond', Georgia, serif; /* TODO swap for the designer's title font file */
+  --font-cap: 'Cormorant Garamond', 'Cormorant SC', 'Cardo', Georgia, serif;
+  --font-copy: 'Times New Roman', Tinos, 'Liberation Serif', Times, serif;
+  position: relative;
+  background: var(--c-blush);
+  color: var(--c-body);
+  overflow: hidden;                       /* nothing may widen the page */
+  padding-bottom: max(40px, calc(90 * var(--u)));
+  -webkit-text-size-adjust: 100%; text-size-adjust: 100%;
+}
+#celebrations .cel[data-ev="bhaat"]   { --ev: #b0525a; }
+#celebrations .cel[data-ev="sangeet"] { --ev: #354092; }
+#celebrations .cel[data-ev="haldi"]   { --ev: #dbaa41; }
+#celebrations .cel[data-ev="wedding"] { --ev: #cb8f30; }
+#celebrations .cel-card[data-ev="bhaat"]   { --ev: #b0525a; --pull: 80; }
+#celebrations .cel-card[data-ev="sangeet"] { --ev: #354092; --pull: -10; }
+#celebrations .cel-card[data-ev="haldi"]   { --ev: #d49e30; --pull: 30; }   /* designer's marigold #dbaa41, a touch deeper for legibility */
+#celebrations .cel-card[data-ev="wedding"] { --ev: #cb8f30; --pull: 20; }
+
+/* seam: the hero's sand melts into the section's blush over ~120 design px */
+#celebrations .cel-seam {
+  position: absolute; left: 0; right: 0; top: 0; height: calc(120 * var(--u)); pointer-events: none;
+  background: linear-gradient(180deg, #f8e5db 0%, rgba(248, 229, 219, .6) 45%, var(--c-blush) 100%);
+}
+
+/* heading block */
+#celebrations .cel-head {
+  position: relative; text-align: center;
+  padding: max(28px, calc(70 * var(--u))) max(16px, 4%) 0;
+}
+#celebrations .cel-h {
+  margin: 0; font-family: var(--font-cap); font-weight: 600; text-transform: uppercase;
+  font-size: max(20px, calc(72 * var(--u)));
+  line-height: 1.15; letter-spacing: .12em; text-indent: .12em;       /* indent balances the trailing tracking */
+  color: var(--c-slate);
+  overflow-wrap: anywhere;
+}
+#celebrations .cel-sub {
+  margin: max(10px, calc(30 * var(--u))) auto 0; max-width: 34em;
+  font-family: var(--font-cap); font-style: italic; font-weight: 500;
+  font-size: max(15px, calc(36 * var(--u))); line-height: 1.4; letter-spacing: .05em;
+  color: #66615c;
+}
+
+/* carousel */
+#celebrations .cel-car { position: relative; margin-top: max(8px, calc(20 * var(--u))); }
+#celebrations .cel-track {
+  display: flex; overflow-x: auto; overflow-y: hidden;
+  scroll-snap-type: x mandatory; overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch; scrollbar-width: none;
+}
+#celebrations .cel-track::-webkit-scrollbar { display: none; }
+#celebrations .cel-track:focus-visible { outline: 2px solid var(--c-indigo); outline-offset: -3px; }
+#celebrations .cel-card {
+  flex: 0 0 100%; min-width: 0; scroll-snap-align: start; scroll-snap-stop: always;
+  position: relative;
+}
+#celebrations .cel-art { position: relative; overflow: hidden; aspect-ratio: 1080 / 1280; background: var(--c-blush); }
+#celebrations .cel-img {
+  display: block; width: 100%; height: 100%; object-fit: cover;
+  opacity: 0; transition: opacity .5s ease; will-change: transform;
+}
+#celebrations .cel-img.is-in { opacity: 1; }
+
+/* card text: overlaps the blush base of the art a little, like the designer's page */
+#celebrations .cel-body {
+  position: relative; text-align: center;
+  margin-top: calc(var(--pull, 80) * -1 * var(--u));
+  padding: 0 max(18px, 6%);
+  font-family: var(--font-copy); color: var(--c-body);
+}
+#celebrations .cel-body :where(p, h3) { margin: 0; }
+#celebrations .cel-date {
+  display: flex; flex-wrap: wrap; justify-content: center; align-items: center;
+  gap: max(10px, calc(22 * var(--u)));
+  font-size: max(15px, calc(44 * var(--u))); letter-spacing: .02em; line-height: 1.1;
+}
+#celebrations .cel-day {
+  font-size: max(30px, calc(88 * var(--u))); line-height: 1; color: var(--ev); letter-spacing: 0;
+}
+#celebrations .cel-bar { flex: none; width: 2px; height: max(22px, calc(60 * var(--u))); background: currentColor; opacity: .75; }
+#celebrations .cel-title {
+  margin-top: max(14px, calc(40 * var(--u)));
+  font-family: var(--font-event-title); font-weight: 400; color: var(--ev);
+  font-size: max(36px, calc(104 * var(--u))); line-height: 1.1; letter-spacing: -.005em;
+}
+#celebrations .cel-tag {
+  margin: max(8px, calc(22 * var(--u))) auto 0; max-width: 24em; text-wrap: balance;
+  font-size: max(16px, calc(40 * var(--u))); line-height: 1.35;
+}
+#celebrations .cel-orn {
+  display: block; margin: max(14px, calc(40 * var(--u))) auto 0;
+  width: max(48px, calc(97 * var(--u))); height: auto;
+}
+#celebrations .cel-time {
+  position: relative; margin-top: max(14px, calc(40 * var(--u)));
+  padding-bottom: max(8px, calc(20 * var(--u)));
+  font-size: max(16px, calc(40 * var(--u))); line-height: 1.35;
+}
+#celebrations .cel-time::after {            /* the thin rule under the time line */
+  content: ''; display: block; height: 1px; width: min(100%, calc(465 * var(--u)));
+  min-width: 40%; margin: max(8px, calc(18 * var(--u))) auto 0; background: var(--c-body);
+}
+#celebrations .cel-venue { margin-top: max(6px, calc(14 * var(--u))); font-size: max(15px, calc(36 * var(--u))); line-height: 1.3; }
+#celebrations .cel-venue[hidden] { display: none; }
+#celebrations .cel-venue[hidden] + .cel-meal { margin-top: max(8px, calc(22 * var(--u))); }
+#celebrations .cel-meal  { font-size: max(15px, calc(34 * var(--u))); line-height: 1.3; }
+
+/* arrows sit on the art edges so a swipe hint is always visible; real buttons, 44px+ */
+#celebrations .cel-arrow {
+  position: absolute; top: calc(560 * var(--u)); z-index: 2; margin-top: max(-22px, calc(-30 * var(--u)));
+  width: max(44px, calc(64 * var(--u))); height: max(44px, calc(64 * var(--u))); padding: 0;
+  display: grid; place-items: center; border-radius: 50%; cursor: pointer;
+  color: #6b4a2a; background: rgba(253, 244, 238, .82);
+  border: 1px solid rgba(184, 147, 74, .85); box-shadow: 0 2px 8px rgba(80, 50, 60, .22);
+  -webkit-tap-highlight-color: transparent; transition: opacity .25s ease;
+}
+#celebrations .cel-prev { left: max(6px, 1.6%); }
+#celebrations .cel-next { right: max(6px, 1.6%); }
+#celebrations .cel-arrow[aria-disabled="true"] { opacity: 0; pointer-events: none; }
+#celebrations .cel-arrow:focus-visible, #celebrations .cel-dot:focus-visible { outline: 2px solid var(--c-indigo); outline-offset: 2px; }
+
+/* dots + counter */
+#celebrations .cel-ctl { display: flex; align-items: center; justify-content: center; gap: max(14px, calc(30 * var(--u))); margin-top: max(10px, calc(34 * var(--u))); padding: 0 12px; }
+#celebrations .cel-dots { display: flex; align-items: center; }
+#celebrations .cel-dot {
+  width: 44px; height: 44px; padding: 0; margin: 0; border: 0; background: none; cursor: pointer;
+  display: grid; place-items: center; -webkit-tap-highlight-color: transparent;
+}
+#celebrations .cel-dot span {
+  width: 10px; height: 10px; border-radius: 50%; background: rgba(118, 105, 73, .35);
+  transition: transform .3s ease, background-color .3s ease;
+}
+#celebrations .cel-dot[aria-current="true"] span { background: var(--ev); transform: scale(1.4); }
+#celebrations .cel-count {
+  margin: 0; min-width: 3.4em; text-align: left; font-family: var(--font-copy);
+  font-size: max(15px, calc(34 * var(--u))); letter-spacing: .08em; color: var(--c-body);
+  font-variant-numeric: tabular-nums;
+}
+#celebrations .sr-only {
+  position: absolute !important; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden;
+  clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; border: 0;
+}
+
+/* ---------- motion (transform + opacity only) ---------- */
+#celebrations .cel-slide { will-change: transform; }
+#celebrations .cel-car { --ease: cubic-bezier(.22, .61, .28, 1); }
+
+/* swipe hint: a quiet pill on the foot of the art */
+#celebrations .cel-hint {
+  position: absolute; left: 50%; top: calc(1085 * var(--u)); z-index: 3; margin-left: 0;
+  transform: translateX(-50%); display: flex; align-items: center; gap: max(8px, calc(14 * var(--u)));
+  padding: max(6px, calc(12 * var(--u))) max(14px, calc(30 * var(--u)));
+  border-radius: 999px; white-space: nowrap; pointer-events: none;
+  color: #5b4a2c; background: rgba(253, 244, 238, .88); border: 1px solid rgba(184, 147, 74, .8);
+  box-shadow: 0 2px 10px rgba(80, 50, 60, .16);
+  font-family: var(--font-cap); font-weight: 600; letter-spacing: .14em; text-transform: uppercase;
+  font-size: max(12px, calc(30 * var(--u)));
+  transition: opacity .6s ease;
+}
+#celebrations .cel-hint.is-gone { opacity: 0; visibility: hidden; transition: opacity .5s ease, visibility 0s .5s; }
+#celebrations .cel-hand { flex: none; color: #8a6a2f; width: max(22px, calc(44 * var(--u))); height: auto; }
+#celebrations .cel-t-mouse { display: none; }
+@media (hover: hover) and (pointer: fine) {
+  #celebrations .cel-t-touch { display: none; }
+  #celebrations .cel-t-mouse { display: inline; }
+}
+#celebrations .cel-hint-trail { display: flex; gap: 3px; color: #b8934a; }
+#celebrations .cel-hint-trail i {
+  width: 5px; height: 5px; border-radius: 50%; background: currentColor; opacity: .35;
+}
+#celebrations .cel-hint-trail.r i:nth-child(1) { opacity: .25; }
+#celebrations .cel-hint-trail.r i:nth-child(3) { opacity: .6; }
+#celebrations .cel-hint-trail:not(.r) { display: none; }
+
+/* loops run only while the carousel is on screen and untouched */
+#celebrations .cel.cel-anim.in-view:not(.cel-touched) .cel-hand { animation: cel-swipe 2.6s var(--ease) infinite; }
+#celebrations .cel.cel-anim.in-view:not(.cel-touched) .cel-hint-trail.r i { animation: cel-trail 2.6s ease-in-out infinite; }
+#celebrations .cel.cel-anim.in-view:not(.cel-touched) .cel-hint-trail.r i:nth-child(2) { animation-delay: .18s; }
+#celebrations .cel.cel-anim.in-view:not(.cel-touched) .cel-hint-trail.r i:nth-child(3) { animation-delay: .36s; }
+@keyframes cel-swipe {
+  0%, 12% { transform: translate3d(8px, 0, 0) rotate(8deg); opacity: .6; }
+  55% { transform: translate3d(-10px, 0, 0) rotate(-6deg); opacity: 1; }
+  80%, 100% { transform: translate3d(-10px, 0, 0) rotate(-6deg); opacity: 0; }
+}
+@keyframes cel-trail { 0%, 100% { opacity: .2; } 50% { opacity: .9; } }
+
+/* arrows breathe until the first interaction */
+#celebrations .cel-arrow::after {
+  content: ''; position: absolute; inset: -1px; border-radius: 50%; border: 1px solid rgba(184, 147, 74, .9);
+  opacity: 0; pointer-events: none;
+}
+#celebrations .cel.cel-hinting .cel-arrow:not([aria-disabled="true"]) { animation: cel-breathe 3.2s ease-in-out infinite; }
+#celebrations .cel.cel-hinting .cel-arrow:not([aria-disabled="true"])::after { animation: cel-ring 3.2s ease-out infinite; }
+@keyframes cel-breathe { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.1); } }
+@keyframes cel-ring { 0% { transform: scale(1); opacity: .7; } 70%, 100% { transform: scale(1.55); opacity: 0; } }
+
+/* card states: inactive cards sit back; the active one comes forward and its lines rise in */
+#celebrations .cel.cel-anim .cel-inner {
+  transform: scale(.94); opacity: .55; transform-origin: 50% 40%;
+  transition: transform .9s var(--ease), opacity .7s ease;
+}
+#celebrations .cel.cel-anim .cel-card.is-active .cel-inner { transform: none; opacity: 1; }
+
+#celebrations .cel.cel-anim .cel-rise {
+  opacity: 0; transform: translate3d(0, calc(30 * var(--u)), 0);
+  transition: opacity .2s ease, transform .2s ease;
+}
+#celebrations .cel .cel-w { display: inline-block; }
+#celebrations .cel.cel-anim.in-view .cel-card.is-active .cel-rise {
+  opacity: 1; transform: none;
+  transition: opacity .9s var(--ease) calc(var(--s, 0) * 95ms + 250ms), transform 1s var(--ease) calc(var(--s, 0) * 95ms + 250ms);
+}
+#celebrations .cel.cel-anim .cel-orn.cel-rise { transform: translate3d(0, calc(30 * var(--u)), 0) scale(.7); }
+#celebrations .cel.cel-anim.in-view .cel-card.is-active .cel-orn.cel-rise { transform: none; }
+
+/* image: eases from a slight zoom; then a very slow drift while active and on screen */
+#celebrations .cel.cel-anim .cel-img { scale: 1.1; translate: 0 3%; transition: opacity .5s ease, scale 1.8s var(--ease), translate 1.8s var(--ease); }
+#celebrations .cel.cel-anim .cel-card.is-active .cel-img { scale: 1; translate: 0 0; }
+#celebrations .cel.cel-anim.in-view .cel-card.is-active .cel-img { animation: cel-drift 18s ease-in-out 2s infinite alternate; }
+@keyframes cel-drift { from { scale: 1; } to { scale: 1.045; } }
+
+/* reduced motion: no parallax, no nudge, no fades. (JS also skips parallax and smooth scrolling.) */
+html.rm #celebrations .cel-img { transform: none !important; transition: none; opacity: 1; }
+html.rm #celebrations .cel-arrow, html.rm #celebrations .cel-arrow::after, html.rm #celebrations .cel-dot span, html.rm #celebrations .cel-hand, html.rm #celebrations .cel-hint i { transition: none; animation: none !important; }
+@media (prefers-reduced-motion: reduce) {
+  #celebrations .cel-img { transform: none !important; transition: none; opacity: 1; }
+  #celebrations .cel-arrow, #celebrations .cel-arrow::after, #celebrations .cel-dot span, #celebrations .cel-hand, #celebrations .cel-hint i { transition: none; animation: none !important; }
+}
