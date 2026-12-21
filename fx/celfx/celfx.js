@@ -225,4 +225,5 @@
     canvas: function () { return cv; }
   };
   document.addEventListener('visibilitychange', function () { document.hidden ? stopLoop() : go(); });
+  (window.FXDBG = window.FXDBG || {}).celfx = function () { return dead ? 'fallback (no WebGL or error)' : reduced() ? 'fallback (reduced motion)' : gl ? (cur ? 'running card ' + cur : 'idle') + ' | gl1 | ' + cw + 'x' + ch : 'not started (starts with the first Celebrations card)'; };   // ?fxdebug=1 badge (fx/wardfx)
 })();

@@ -81,6 +81,7 @@
   ].join('\n');
 
   function init() {
+    (window.FXDBG = window.FXDBG || {}).beach = function () { return 'not running (no host / reduced motion / no IntersectionObserver / no WebGL / assets not loaded)'; };   // ?fxdebug=1 badge (fx/wardfx)
     var host = document.querySelector('#countdown .cd-beach');
     if (!host || host.querySelector('canvas.cd-gl')) return;
     if (window.VWS && VWS.reducedMotion()) return;
@@ -97,6 +98,7 @@
 
     var prog, U = {}, texs = [], imgs = {}, ready = false, drawn = false, lost = false;
     var cw = 0, ch = 0, vis = false, raf = 0, last = 0, T = 0;
+    window.FXDBG.beach = function () { return !ready ? 'pending / fallback (assets or build failed)' : lost ? 'fallback (context lost)' : (vis && !document.hidden ? 'running' : 'paused') + ' | gl' + (isGL2 ? 2 : 1) + ' | ' + cw + 'x' + ch; };
 
     function sh(type, src) {
       var s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s);
