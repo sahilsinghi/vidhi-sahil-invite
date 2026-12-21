@@ -162,6 +162,12 @@
         if (want && !life[k]) life[k] = buildLife(k);
         if (life[k]) life[k].forEach(function (a) { if (want) { if (a.playState !== 'running') a.play(); } else if (a.playState === 'running') a.pause(); });
       }
+      // WebGL life inside the picture (fx/celfx/celfx.js): only the active, on-screen card; plain <img> if anything fails
+      var F = window.CelFx;
+      if (F) {
+        var id = EVENTS[idx].id;
+        if (on && F.has(id)) F.show(id, q(idx, '.cel-kb')); else if (on) F.hide(); else F.pause();
+      }
     }
     // the card-change entrance: picture zooms 1.18 -> 1 with a parallax slide, lines rise in a stagger, the old picture sinks back
     function enter(k, dir, from) {

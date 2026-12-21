@@ -84,10 +84,10 @@
 #wardrobe.pre-pop .wd-panel.is-on .wd-sw b{opacity:0}
 /* entrance start state (JS adds .pre-entA/.pre-entB and removes them as it starts the animations; never added under reduced motion) */
 #wardrobe.pre-entA .wd-shell{opacity:0}
-#wardrobe.pre-entB .wd-panel.is-on .wd-layer,#wardrobe.pre-entB .wd-panel.is-on wd-w,#wardrobe.pre-entB .wd-panel.is-on .wd-h i{opacity:0}
+#wardrobe.pre-entB .wd-panel.is-on .wd-layer,#wardrobe.pre-entB .wd-panel.is-on .wd-gl,#wardrobe.pre-entB .wd-panel.is-on wd-w,#wardrobe.pre-entB .wd-panel.is-on .wd-h i{opacity:0}
 #wardrobe.pre-entH .wd-title wd-w,#wardrobe.pre-entH .wd-lead wd-w{opacity:0}
 #wardrobe wd-w{display:inline-block}
-#wardrobe .wd-layer{transform-origin:50% 100%}
+#wardrobe .wd-layer,#wardrobe .wd-gl{transform-origin:50% 100%}
 /* tap hint: sits in the gap between the tabs and the heading; opacity only, so layout never shifts */
 #wardrobe .wd-hint{position:absolute;z-index:3;left:0;right:0;top:calc(10 * var(--u));margin:0;text-align:center;pointer-events:none;
   font-family:var(--serif);font-style:italic;font-weight:500;color:var(--wd-dress);font-size:max(.7rem,calc(27 * var(--u)));letter-spacing:.04em;line-height:1.2;
@@ -97,9 +97,10 @@
 
 #wardrobe .wd-art{position:relative;left:var(--wd-sx,0);top:var(--wd-sy,0);width:100%;aspect-ratio:1080/1322;margin-top:auto;flex:none;pointer-events:none;overflow:hidden}
 #wardrobe .wd-clip{position:absolute;left:0;top:0;width:100%;height:100%;will-change:transform}
-#wardrobe .wd-layer{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;-webkit-user-drag:none;will-change:transform}
+#wardrobe .wd-layer,#wardrobe .wd-gl{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;-webkit-user-drag:none;will-change:transform}
+#wardrobe .wd-glon .wd-layer{visibility:hidden}
 #wardrobe .wd-clip.sw-f,#wardrobe .wd-clip.sw-b{width:130%}
-#wardrobe .wd-clip.sw-f .wd-layer,#wardrobe .wd-clip.sw-b .wd-layer{width:calc(100% / 1.3)}
+#wardrobe .wd-clip.sw-f .wd-layer,#wardrobe .wd-clip.sw-b .wd-layer,#wardrobe .wd-clip.sw-f .wd-gl,#wardrobe .wd-clip.sw-b .wd-gl{width:calc(100% / 1.3)}
 #wardrobe .wd-clip.sw-f{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 23.0769%,#000 100%);mask-image:linear-gradient(90deg,transparent 0,#000 23.0769%,#000 100%)}
 #wardrobe .wd-clip.sw-b{-webkit-mask-image:linear-gradient(90deg,#000 0,#000 76.9231%,transparent 100%);mask-image:linear-gradient(90deg,#000 0,#000 76.9231%,transparent 100%)}
 

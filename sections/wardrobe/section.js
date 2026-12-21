@@ -104,6 +104,10 @@
       var a = node.animate(kf, opts);
       (node._anims = node._anims || []).push(a);
       if (track !== false) active.push(a);
+      if (node._twin){                  /* fx/wardfx draws the scene on a canvas beside the img: it gets the identical animation */
+        var b = node._twin.animate(kf, opts); node._anims.push(b);
+        if (track !== false) active.push(b);
+      }
       a.finished.then(function(){ if (done) done(); }, function(){});
       return a;
     }
@@ -213,6 +217,7 @@
       el.classList.remove('pre-pop', 'pre-entH', 'pre-entA', 'pre-entB');
       layers.forEach(function(l){ cancelAnims(l); });                 /* an entrance still running: settle it first */
       shown = to;
+      if (window.WardFx) window.WardFx.sync();                        /* the incoming canvas is drawn at the shared clock before it shows */
       if (rm){ pOut.classList.remove('is-leaving'); busy = false; return; }
       pOut.classList.add('is-leaving');
       pIn.style.zIndex = ++zTop; pOut.style.zIndex = zTop - 1;
