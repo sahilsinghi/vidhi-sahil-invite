@@ -3,7 +3,7 @@
 #celebrations .cel {
   --c-blush: var(--blush, #f7e4dd);
   --c-slate: #4f5b63;
-  --c-body: #766949;
+  --c-body: #7a6945;
   --c-indigo: var(--indigo, #41669f);
   --ev: #b0525a;
   --font-event-title: 'Playfair Display', 'Cormorant Garamond', Georgia, serif; /* TODO swap for the designer's title font file */
@@ -13,17 +13,18 @@
   background: var(--c-blush);
   color: var(--c-body);
   overflow: hidden;                       /* nothing may widen the page */
-  padding-bottom: max(40px, calc(90 * var(--u)));
+  padding-bottom: max(16px, calc(40 * var(--u)));
   -webkit-text-size-adjust: 100%; text-size-adjust: 100%;
 }
-#celebrations .cel[data-ev="bhaat"]   { --ev: #b0525a; }
-#celebrations .cel[data-ev="sangeet"] { --ev: #354092; }
-#celebrations .cel[data-ev="haldi"]   { --ev: #dbaa41; }
-#celebrations .cel[data-ev="wedding"] { --ev: #cb8f30; }
-#celebrations .cel-card[data-ev="bhaat"]   { --ev: #b0525a; --pull: 80; }
-#celebrations .cel-card[data-ev="sangeet"] { --ev: #354092; --pull: -10; }
-#celebrations .cel-card[data-ev="haldi"]   { --ev: #d49e30; --pull: 30; }   /* designer's marigold #dbaa41, a touch deeper for legibility */
-#celebrations .cel-card[data-ev="wedding"] { --ev: #cb8f30; --pull: 20; }
+/* colours sampled from docs/client/2-invite-draft.pdf (150 dpi): title and date number share one colour; body text, bars and rule share another */
+#celebrations .cel[data-ev="bhaat"]   { --ev: #be4f59; }
+#celebrations .cel[data-ev="sangeet"] { --ev: #334198; }
+#celebrations .cel[data-ev="haldi"]   { --ev: #e5a720; }
+#celebrations .cel[data-ev="wedding"] { --ev: #d78c05; }
+#celebrations .cel-card[data-ev="bhaat"]   { --ev: #be4f59; --c-body: #7a6945; }
+#celebrations .cel-card[data-ev="sangeet"] { --ev: #334198; --c-body: #695629; }
+#celebrations .cel-card[data-ev="haldi"]   { --ev: #e5a720; --c-body: #7a6945; }
+#celebrations .cel-card[data-ev="wedding"] { --ev: #d78c05; --c-body: #695629; }
 
 /* seam: the hero's sand melts into the section's blush over ~120 design px */
 #celebrations .cel-seam {
@@ -34,7 +35,7 @@
 /* heading block */
 #celebrations .cel-head {
   position: relative; text-align: center;
-  padding: max(28px, calc(70 * var(--u))) max(16px, 4%) 0;
+  padding: max(8px, calc(14 * var(--u))) max(16px, 4%) 0;   /* PDF: heading cap top at 28/1918 of the page */
 }
 #celebrations .cel-h {
   margin: 0; font-family: var(--font-cap); font-weight: 600; text-transform: uppercase;
@@ -44,14 +45,14 @@
   overflow-wrap: anywhere;
 }
 #celebrations .cel-sub {
-  margin: max(10px, calc(30 * var(--u))) auto 0; max-width: 34em;
+  margin: calc(38 * var(--u)) auto 0; max-width: 34em;
   font-family: var(--font-cap); font-style: italic; font-weight: 500;
-  font-size: max(15px, calc(36 * var(--u))); line-height: 1.4; letter-spacing: .05em;
+  font-size: max(14px, calc(36 * var(--u))); line-height: 1.25; letter-spacing: .05em;
   color: #66615c;
 }
 
 /* carousel */
-#celebrations .cel-car { position: relative; margin-top: max(8px, calc(20 * var(--u))); }
+#celebrations .cel-car { position: relative; margin-top: calc(25 * var(--u)); }   /* PDF: picture starts at 250/1918 */
 #celebrations .cel-track {
   display: flex; overflow-x: auto; overflow-y: hidden;
   scroll-snap-type: x mandatory; overscroll-behavior-x: contain;
@@ -73,46 +74,44 @@
 /* card text: overlaps the blush base of the art a little, like the designer's page */
 #celebrations .cel-body {
   position: relative; text-align: center;
-  margin-top: calc(var(--pull, 80) * -1 * var(--u));
+  margin-top: calc(var(--pull, 137) * -1 * var(--u));   /* PDF: the date line overlaps the blush base of the art */
   padding: 0 max(18px, 6%);
   font-family: var(--font-copy); color: var(--c-body);
 }
 #celebrations .cel-body :where(p, h3) { margin: 0; }
 #celebrations .cel-date {
   display: flex; flex-wrap: wrap; justify-content: center; align-items: center;
-  gap: max(10px, calc(22 * var(--u)));
+  gap: max(8px, calc(22 * var(--u)));
   font-size: max(15px, calc(44 * var(--u))); letter-spacing: .02em; line-height: 1.1;
 }
 #celebrations .cel-day {
   font-size: max(30px, calc(88 * var(--u))); line-height: 1; color: var(--ev); letter-spacing: 0;
 }
-#celebrations .cel-bar { flex: none; width: 2px; height: max(22px, calc(60 * var(--u))); background: currentColor; opacity: .75; }
+#celebrations .cel-bar { flex: none; width: 2px; height: max(20px, calc(60 * var(--u))); background: currentColor; opacity: .75; }
 #celebrations .cel-title {
-  margin-top: max(14px, calc(40 * var(--u)));
+  margin-top: calc(27 * var(--u));
   font-family: var(--font-event-title); font-weight: 400; color: var(--ev);
-  font-size: max(36px, calc(104 * var(--u))); line-height: 1.1; letter-spacing: -.005em;
+  font-size: max(34px, calc(104 * var(--u))); line-height: 1; white-space: nowrap; letter-spacing: -.005em;
 }
 #celebrations .cel-tag {
-  margin: max(8px, calc(22 * var(--u))) auto 0; max-width: 24em; text-wrap: balance;
-  font-size: max(16px, calc(40 * var(--u))); line-height: 1.35;
+  margin: calc(4 * var(--u)) auto 0; max-width: 24em; text-wrap: balance;
+  font-size: max(14px, calc(40 * var(--u))); line-height: 1.3;
 }
 #celebrations .cel-orn {
-  display: block; margin: max(14px, calc(40 * var(--u))) auto 0;
+  display: block; margin: calc(17 * var(--u)) auto 0;
   width: max(48px, calc(97 * var(--u))); height: auto;
 }
 #celebrations .cel-time {
-  position: relative; margin-top: max(14px, calc(40 * var(--u)));
-  padding-bottom: max(8px, calc(20 * var(--u)));
-  font-size: max(16px, calc(40 * var(--u))); line-height: 1.35;
+  position: relative; margin-top: calc(20 * var(--u));
+  padding-bottom: 0;
+  font-size: max(14px, calc(40 * var(--u))); line-height: 1.2;
 }
 #celebrations .cel-time::after {            /* the thin rule under the time line */
   content: ''; display: block; height: 1px; width: min(100%, calc(465 * var(--u)));
-  min-width: 40%; margin: max(8px, calc(18 * var(--u))) auto 0; background: var(--c-body);
+  min-width: 40%; margin: max(3px, calc(2 * var(--u))) auto 0; background: var(--c-body);
 }
-#celebrations .cel-venue { margin-top: max(6px, calc(14 * var(--u))); font-size: max(15px, calc(36 * var(--u))); line-height: 1.3; }
-#celebrations .cel-venue[hidden] { display: none; }
-#celebrations .cel-venue[hidden] + .cel-meal { margin-top: max(8px, calc(22 * var(--u))); }
-#celebrations .cel-meal  { font-size: max(15px, calc(34 * var(--u))); line-height: 1.3; }
+#celebrations .cel-venue { margin-top: calc(15 * var(--u)); font-size: max(14px, calc(36 * var(--u))); line-height: 1.05; }
+#celebrations .cel-meal  { margin-top: calc(-2 * var(--u)); font-size: max(14px, calc(34 * var(--u))); line-height: 1.1; }
 
 /* arrows sit on the art edges so a swipe hint is always visible; real buttons, 44px+ */
 #celebrations .cel-arrow {
@@ -128,8 +127,8 @@
 #celebrations .cel-arrow[aria-disabled="true"] { opacity: 0; pointer-events: none; }
 #celebrations .cel-arrow:focus-visible, #celebrations .cel-dot:focus-visible { outline: 2px solid var(--c-indigo); outline-offset: 2px; }
 
-/* dots + counter */
-#celebrations .cel-ctl { display: flex; align-items: center; justify-content: center; gap: max(14px, calc(30 * var(--u))); margin-top: max(10px, calc(34 * var(--u))); padding: 0 12px; }
+/* dots */
+#celebrations .cel-ctl { display: flex; align-items: center; justify-content: center; gap: max(14px, calc(30 * var(--u))); margin-top: 0; padding: 0 12px; }
 #celebrations .cel-dots { display: flex; align-items: center; }
 #celebrations .cel-dot {
   width: 44px; height: 44px; padding: 0; margin: 0; border: 0; background: none; cursor: pointer;
@@ -140,11 +139,6 @@
   transition: transform .3s ease, background-color .3s ease;
 }
 #celebrations .cel-dot[aria-current="true"] span { background: var(--ev); transform: scale(1.4); }
-#celebrations .cel-count {
-  margin: 0; min-width: 3.4em; text-align: left; font-family: var(--font-copy);
-  font-size: max(15px, calc(34 * var(--u))); letter-spacing: .08em; color: var(--c-body);
-  font-variant-numeric: tabular-nums;
-}
 #celebrations .sr-only {
   position: absolute !important; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden;
   clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; border: 0;

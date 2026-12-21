@@ -13,27 +13,27 @@
 
   // Words come from docs/build-plan.md section 1.1 and the section 8 decisions.
   // `todo` keys mark anything the client has not confirmed.
-  // venueHidden: true = the venue is not confirmed yet; the line stays in the markup (with its data-todo) but is hidden. Delete the flag to show it.
+  // Venue lines show on every card (as in the client's PDF); the data-todo markers stay until real venues arrive.
   var EVENTS = [
     { id: 'bhaat', mon: 'JAN', day: '27', dow: 'WED', title: 'Bhaat',
       tag: 'The promise made with a full heart.',
       time: 'Bhaat followed by Mehendi 11:00 am onwards',
-      venue: 'Venue', venueTodo: 'venue-bhaat', venueHidden: true,
+      venue: 'Venue', venueTodo: 'venue-bhaat',
       meal: 'Followed by dinner', mealTodo: 'bhaat-meal' },
-    { id: 'sangeet', mon: 'JAN', day: '27', dow: 'WED', title: 'Sangeet',
+    { id: 'sangeet', mon: 'JAN', day: '27', dow: 'WED', title: 'Sangeeth',
       tag: 'The promise made with a full heart.',
       time: '7:00 pm onwards',
-      venue: 'Venue', venueTodo: 'venue-sangeet', venueHidden: true,
+      venue: 'Venue', venueTodo: 'venue-sangeet',
       meal: 'Followed by dinner' },
-    { id: 'haldi', mon: 'JAN', day: '28', dow: 'THUR', title: 'Haldi',
+    { id: 'haldi', mon: 'JAN', day: '28', dow: 'THUR', title: 'The Wedding Vows',
       tag: 'The promise made with a full heart.',
       time: '10:00 am onwards',
-      venue: 'Venue', venueTodo: 'venue-haldi', venueHidden: true,
+      venue: 'Venue', venueTodo: 'venue-haldi',
       meal: 'Followed by lunch' },
-    { id: 'wedding', mon: 'JAN', day: '28', dow: 'THUR', title: 'Amrit Milan',
-      tag: 'Two souls unite in a sacred promise of everlasting love.',
+    { id: 'wedding', mon: 'JAN', day: '28', dow: 'THUR', title: 'The Wedding Vows',
+      tag: 'The promise made with a full heart.',
       time: '5:00 pm onwards',
-      venue: 'Beach Lawn', venueTodo: 'venue-wedding-confirm',
+      venue: 'Venue', venueTodo: 'venue-wedding-confirm',
       meal: 'Followed by dinner' }
   ];
   var N = EVENTS.length;
@@ -73,7 +73,7 @@
           '<p class="cel-tag">' + tTag + '</p>' +
           '<img class="cel-orn cel-rise" style="--s:' + sOrn + '" src="' + BASE + 'assets/orn_floral.webp" alt="" width="97" height="47" decoding="async">' +
           '<p class="cel-time">' + todo(e.timeTodo, tTime) + '</p>' +
-          '<p class="cel-venue cel-rise" style="--s:' + sVenue + '"' + (e.venueHidden ? ' hidden' : '') + '>' + todo(e.venueTodo, esc(e.venue)) + '</p>' +
+          '<p class="cel-venue cel-rise" style="--s:' + sVenue + '">' + todo(e.venueTodo, esc(e.venue)) + '</p>' +
           '<p class="cel-meal"><em>' + todo(e.mealTodo, tMeal) + '</em></p>' +
         '</div>' +
       '</div></div></article>';
@@ -97,7 +97,6 @@
           '<button type="button" class="cel-arrow cel-next" aria-label="Next celebration">' + CHEV_R + '</button>' +
           '<div class="cel-ctl">' +
             '<div class="cel-dots">' + dots + '</div>' +
-            '<p class="cel-count" aria-hidden="true"><span class="cel-n">1</span> / ' + N + '</p>' +
           '</div>' +
           '<div class="cel-hint">' +
             '<span class="cel-hint-row" aria-hidden="true">' +
@@ -120,7 +119,6 @@
     var dots = [].slice.call(root.querySelectorAll('.cel-dot'));
     var prev = root.querySelector('.cel-prev');
     var next = root.querySelector('.cel-next');
-    var num = root.querySelector('.cel-n');
     var live = root.querySelector('.cel-live');
     var cel = root.querySelector('.cel');
     var hint = root.querySelector('.cel-hint');
@@ -235,7 +233,6 @@
       // an arrow that fades out must not keep keyboard focus: hand it to the other arrow
       if (ae === prev && i === 0) next.focus({ preventScroll: true });
       else if (ae === next && i === N - 1) prev.focus({ preventScroll: true });
-      num.textContent = i + 1;
       cel.setAttribute('data-ev', EVENTS[i].id);
       if (announce) live.textContent = EVENTS[i].title + ', ' + (i + 1) + ' of ' + N;
       if (started) loadAround(i);

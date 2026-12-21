@@ -20,11 +20,11 @@
       '<div class="rsvp-in">' +
         '<h2 class="rsvp-h" data-sfx="slide-l" data-reveal="stagger" style="--rd:.35s">' + letters('Kindly RSVP') + '</h2>' +
         '<p class="rsvp-line" data-sfx="slide-r" data-reveal="words" style="--rd:.95s">We can\'t wait to celebrate by the sea</p>' +
+        '<div class="rsvp-wavew" aria-hidden="true" data-parallax="0.1"><div class="rsvp-wave" data-reveal="draw" style="--rd:1.3s;--rt:1.8s"></div></div>' +
         '<div class="rsvp-contact" data-todo="confirm RSVP contact" data-reveal style="--rd:1.7s">' +
           '<p class="rsvp-name">' + CONTACT.name + '</p>' +
           '<p class="rsvp-num"><a href="tel:' + CONTACT.tel + '" aria-label="Call ' + CONTACT.name + ' on ' + CONTACT.phone + '">' + '<span class="rsvp-ph">' + CONTACT.phone + '</span></a></p>' +
         '</div>' +
-        '<div class="rsvp-wavew" aria-hidden="true" data-parallax="0.1"><div class="rsvp-wave" data-reveal="draw" style="--rd:2.1s;--rt:1.8s"></div></div>' +
       '</div>';
     // the looping wave only runs while it is on screen
     var wave = el.querySelector('.rsvp-wave');

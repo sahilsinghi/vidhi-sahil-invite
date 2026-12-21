@@ -86,7 +86,7 @@
 
   function spawn(p, y, shower) {
     var d = Math.random();                         // 0 = small/far .. 1 = big/near
-    var s = W * (0.080 + 0.045 * d);               // cell size 8-12.5% of width (visible flower ~0.88-0.93 of it) (reference: 5-8%)
+    var s = W * (0.040 + 0.0225 * d);              // cell size 4-6.25% of width: exactly half the old 8-12.5% (client: flowers were too big)
     p.idx = PICK[(Math.random() * PICK.length) | 0];
     p.s = s;
     p.y = y == null ? -s * 0.95 : y;   // new blossoms are born just above the top edge and drift in

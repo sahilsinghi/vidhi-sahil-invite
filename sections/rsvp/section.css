@@ -3,14 +3,14 @@
 #rsvp .rsvp-art{position:absolute;left:0;right:0;top:0;width:100%;aspect-ratio:1080/380;
   background:url(assets/rsvp_top.webp) center top/100% 100% no-repeat;pointer-events:none}
 #rsvp .rsvp-in{position:relative;display:flex;flex-direction:column;align-items:center;
-  padding:calc(185 * var(--u)) calc(70 * var(--u)) calc(70 * var(--u));container-type:inline-size}
+  padding:calc(150 * var(--u)) calc(70 * var(--u)) calc(30 * var(--u));container-type:inline-size}
 
 #rsvp .rsvp-h{font-family:var(--caps);font-weight:500;color:var(--olive);text-transform:uppercase;margin:0;
-  font-size:min(max(1.05rem,calc(70 * var(--u))),7.6cqw);letter-spacing:.3em;text-indent:.3em;line-height:1.2;white-space:nowrap}
+  font-size:min(max(1.05rem,calc(70 * var(--u))),7.6cqw);letter-spacing:.16em;text-indent:.16em;line-height:1.2;white-space:nowrap}
 /* "Kindly RSVP" never splits inside a word: one line always, and the size is capped to the column width (cqw) so bigger user text just shrinks it to fit */
 #rsvp .rsvp-line{font-family:'Cardo','Cormorant Garamond',Georgia,'Times New Roman',serif;font-weight:400;color:var(--brown);
   margin:calc(16 * var(--u)) 0 0;font-size:max(1rem,calc(42 * var(--u)));line-height:1.35;text-wrap:balance}
-#rsvp .rsvp-contact{margin-top:calc(78 * var(--u));display:flex;flex-direction:column;align-items:center;
+#rsvp .rsvp-contact{margin-top:calc(50 * var(--u));display:flex;flex-direction:column;align-items:center;
   font-family:'Cardo','Cormorant Garamond',Georgia,'Times New Roman',serif;color:var(--olive)}
 #rsvp .rsvp-name{margin:0;font-weight:700;font-size:max(1.1rem,calc(54 * var(--u)));line-height:1.25;letter-spacing:.005em}
 #rsvp .rsvp-num{margin:calc(-6 * var(--u)) 0 0;font-size:max(1.15rem,calc(54 * var(--u)));line-height:1.2;
@@ -19,7 +19,7 @@
   padding:0 .35em;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em;
   text-decoration-color:rgba(184,147,74,.3);transition:text-decoration-color .25s,color .25s;-webkit-tap-highlight-color:rgba(85,96,23,.12)}
 #rsvp .rsvp-num a:hover,#rsvp .rsvp-num a:focus-visible{text-decoration-color:var(--gold);color:#3f4811}
-#rsvp .rsvp-wavew{margin-top:calc(70 * var(--u));width:calc(312 * var(--u));min-width:150px;max-width:90%}
+#rsvp .rsvp-wavew{margin-top:calc(40 * var(--u));width:calc(344 * var(--u));min-width:150px;max-width:90%}
 #rsvp .rsvp-wave{width:100%;aspect-ratio:357/51;background:url(assets/rsvp_wave.webp) center/100% 100% no-repeat}
 /* the wave breathes very slightly once the section is revealed */
 #rsvp .rsvp-wave.in{animation:rsvpWave 9s ease-in-out 1s infinite alternate}

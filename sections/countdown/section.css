@@ -1,7 +1,7 @@
 /* Counting down to forever. Design px via --u; text floors in rem so a bigger user text size is honoured. */
 #countdown.cd-sec{background:#ecf4fc;position:relative;
   --cd-serif:'Cardo','Cormorant Garamond',Georgia,'Times New Roman',serif}
-#countdown .cd-in{position:relative;display:flex;flex-direction:column;align-items:center;padding-top:calc(110 * var(--u))}
+#countdown .cd-in{position:relative;display:flex;flex-direction:column;align-items:center;padding-top:calc(60 * var(--u))}
 
 /* heading between two gold hairlines */
 #countdown .cd-h{display:flex;align-items:center;justify-content:center;gap:calc(26 * var(--u));width:calc(960 * var(--u));max-width:100%;
@@ -13,24 +13,24 @@
   background:linear-gradient(90deg,rgba(184,147,74,0),var(--gold) 30%,var(--gold) 65%,rgba(184,147,74,0))}
 
 /* four shell tiles */
-#countdown .cd-tiles{margin-top:calc(54 * var(--u));width:calc(940 * var(--u));max-width:100%;position:relative;z-index:2;
+#countdown .cd-tiles{margin-top:calc(36 * var(--u));width:calc(940 * var(--u));max-width:100%;position:relative;z-index:2;
   --min:max(calc(150 * var(--u)),3.9rem);
   display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:calc(24 * var(--u)) calc(30 * var(--u));justify-items:center}
 #countdown .cd-tiles[hidden]{display:none}
-#countdown .cd-tile{position:relative;width:100%;max-width:calc(234 * var(--u));min-width:0;aspect-ratio:216/181;container-type:inline-size}
+#countdown .cd-tile{position:relative;width:100%;max-width:calc(216 * var(--u));min-width:0;aspect-ratio:216/181;container-type:inline-size}
 #countdown .cd-bob{position:absolute;inset:0;display:block;background:center/100% 100% no-repeat;will-change:auto}
 #countdown .t1 .cd-bob{background-image:url(assets/shell1.webp)}
 #countdown .t2 .cd-bob{background-image:url(assets/shell2.webp)}
 #countdown .t3 .cd-bob{background-image:url(assets/shell3.webp)}
 #countdown .t4 .cd-bob{background-image:url(assets/shell4.webp)}
 #countdown .cd-txt{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
-  padding-top:8%;font-family:var(--cd-serif);color:var(--brown);line-height:1}
-#countdown .cd-num{display:block;font-weight:700;font-size:min(max(1.2rem,calc(66 * var(--u))),32cqw);
+  padding:3% 0 0;box-sizing:border-box;font-family:var(--cd-serif);color:var(--brown);line-height:1}
+#countdown .cd-num{display:block;font-weight:700;font-size:29cqw;
   font-variant-numeric:tabular-nums lining-nums;font-feature-settings:"tnum" 1,"lnum" 1;min-width:2ch;text-align:center;letter-spacing:.01em}
-#countdown .cd-lab{display:block;margin-top:.28em;font-weight:700;text-transform:uppercase;letter-spacing:.035em;
-  font-size:min(max(.62rem,calc(27 * var(--u))),15cqw);white-space:nowrap}
+#countdown .cd-lab{display:block;margin-top:.12em;font-weight:700;text-transform:uppercase;letter-spacing:.02em;
+  font-size:12cqw;white-space:nowrap;max-width:100%}
 /* the four shells always stay in one row (4 equal columns); numbers and labels shrink with the shell (cqw) instead of the row wrapping */
-@media (max-width:380px){#countdown .cd-lab{letter-spacing:.01em}}
+@media (max-width:380px){#countdown .cd-lab{letter-spacing:0}}
 #countdown .cd-num.tick{animation:cdTick .15s ease-out}
 @keyframes cdTick{from{opacity:.15;transform:translate3d(0,-.14em,0) scale(.94)}to{opacity:1;transform:none}}
 
@@ -56,7 +56,7 @@
 #countdown .cd-done-shell{width:calc(150 * var(--u));min-width:3.5rem;aspect-ratio:216/181;background:url(assets/shell2.webp) center/100% 100% no-repeat}
 
 /* painted beach melts into the sky; tiles sit just above the palms */
-#countdown .cd-beach{position:relative;z-index:1;width:100%;aspect-ratio:1080/921;margin-top:calc(-125 * var(--u));
+#countdown .cd-beach{position:relative;z-index:1;width:100%;aspect-ratio:1080/921;margin-top:calc(-140 * var(--u));
   background:url(assets/beach.webp) center bottom/100% 100% no-repeat;pointer-events:none}
 #countdown.cd-started .cd-beach{margin-top:calc(-10 * var(--u))}
 

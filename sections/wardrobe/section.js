@@ -10,7 +10,7 @@
       lines:['Think vibrant Rajasthani hues, mirror work','and all things traditionally festive.'],
       pal:['pink','gold','orange','magenta','teal'],
       alt:'Bhaat outfits, two couples on the beach: a woman in an emerald green embroidered lehenga with a sheer dupatta and a silver potli bag beside a man in a yellow kurta with cream trousers; a woman in a dusty pink saree holding a small brass thali beside a man in a pink sherwani with cream trousers.' },
-    { id:'sangeet', tab:'Sangeet', h:'Sangeet', sub:'An Indo\u2011Western Soir\u00e9e',
+    { id:'sangeet', tab:'Sangeet', h:'Sangeeth', sub:'An Indo-Western Soir\u00e9e',
       lines:['Think vibrant Rajasthani hues, mirror work','and all things traditionally festive.'], todo:'sangeet-outfit-line',
       pal:['plum','purple','lilac','dusty pink','charcoal'],   /* data-todo sangeet-palette: blueprint says "pink, red"; the art shows these five */
       alt:'Sangeet outfits, two couples on the beach: a man in a black tuxedo with a bow tie beside a woman in a bronze sequinned saree gown; a woman in a red sequinned gown holding a cocktail beside a man in a navy embroidered sherwani.' },
@@ -18,7 +18,7 @@
       lines:['Keep it light, breezy & carefree. Think sunny','yellows, soft blues and easy morning pastels.'],
       pal:['yellow','cream','pale blue','mint','ivory'],
       alt:'Haldi outfits, two couples on the beach: a woman in sunglasses and a cream draped top with trousers beside a man in a pink blazer and beige trousers; a man in a white shirt and trousers beside a woman in a green embroidered saree.' },
-    { id:'wedding', tab:'Wedding', h:'Amrit Milan', sub:'A Timeless Tradition', tight:true,
+    { id:'wedding', tab:'Wedding', h:'Wedding', sub:'A Timeless Tradition', tight:true,
       lines:['Celebrate in timeless elegance.','Think ivory, soft pastels and traditional finery.'],
       pal:['ivory','gold','blush','sage','powder blue'],
       alt:'Wedding outfits, two couples on the beach: a woman in a gold sequinned saree beside a man in a pale mint embroidered jacket with white trousers; a woman in an ivory beaded gown with an emerald necklace beside a man in a cream embroidered bandhgala.' }
@@ -32,7 +32,7 @@
     var tabs = EVENTS.map(function(e, i){
       return '<button type="button" role="tab" class="wd-tab" id="wd-tab-' + e.id + '" aria-controls="wd-panel-' + e.id + '"' +
         ' aria-selected="' + (i === 0) + '" tabindex="' + (i === 0 ? 0 : -1) + '" data-i="' + i + '">' +
-        '<span class="wd-shell"><span class="wd-on"></span><span class="wd-glint"><i></i></span>' +
+        '<span class="wd-shell"><span class="wd-on"></span>' +
         '<img class="wd-ic" src="' + BASE + 'ic_' + e.id + '.webp" alt="" width="60" height="56" decoding="async" loading="lazy" draggable="false">' +
         '<span class="wd-lab">' + esc(e.tab) + '</span></span><span class="wd-arc" aria-hidden="true"></span></button>';
     }).join('');
@@ -188,10 +188,12 @@
           function(){ cancelAnims(b); b.style.opacity = ''; b.style.transform = ''; }, track);
       });
     }
-    function bounceShell(tab){
-      var sh = tab.querySelector('.wd-shell'); cancelAnims(sh);
-      run(sh, [{ transform: 'scale(1)' }, { transform: 'scale(.94)', offset: .22 }, { transform: 'scale(1.06)', offset: .58 }, { transform: 'scale(1)' }],
-        { duration: 480, easing: 'cubic-bezier(.3,.7,.4,1)' }, function(){ cancelAnims(sh); }, false);
+    /* belt and braces for iOS Safari: whatever the entrance left behind, the shells are plain opaque layers again after every tap */
+    function keepShells(){
+      [0, 60, 700].forEach(function(ms){ setTimeout(function(){
+        if (el.classList.contains('pre-entA')) return;
+        tabs.forEach(function(t){ var sh = t.querySelector('.wd-shell'); if (sh._anims && sh._anims.length && ms) return; if (!ms) cancelAnims(sh); sh.style.opacity = ''; sh.style.visibility = ''; });
+      }, ms); });
     }
 
     /* ---------- select ---------- */
@@ -254,7 +256,7 @@
       var tab = tabs[i];
       if (!rm) settleEntrance();
       hideHint();
-      if (!rm){ tab.classList.remove('glint'); void tab.offsetWidth; tab.classList.add('glint'); bounceShell(tab); }
+      keepShells();
       go();
     }
 

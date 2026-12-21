@@ -1,7 +1,7 @@
 /* Wardrobe Planner. Design px via --u (1080 canvas); text floors in rem so a larger user text size is honoured.
    Layout is normal flowing HTML: text may grow and push the picture down. Only transform/opacity animate. */
 #wardrobe.wd-sec{
-  --wd-olive:#58602a; --wd-brown:#76542e; --wd-sub:#6e4620; --wd-dress:#7a5f3f; --wd-red:#a84749; --wd-lab:#5a544d;
+  --wd-olive:#565f1f; --wd-brown:#76542e; --wd-sub:#6e4620; --wd-dress:#7a5f3f; --wd-red:#c84246; --wd-lab:#5a544d;
   --wd-sky:rgb(230,239,249);
   /* blush at the top (continues the Celebrations above) easing to the sky the backdrop starts in */
   background:linear-gradient(180deg,rgb(247,228,221) 0,rgb(247,228,221) calc(90 * var(--u)),rgb(244,230,223) calc(200 * var(--u)),
@@ -26,21 +26,17 @@
   display:grid;grid-template-columns:repeat(auto-fit,minmax(max(calc(200 * var(--u)),4.2rem),1fr));gap:calc(8 * var(--u)) calc(22 * var(--u));justify-items:center}
 #wardrobe .wd-tab{position:relative;display:block;width:100%;max-width:max(calc(250 * var(--u)),9rem);min-width:0;margin:0;padding:0 0 6.5%;border:0;background:none;
   font:inherit;color:var(--wd-lab);cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;border-radius:24%}
-#wardrobe .wd-shell{container-type:inline-size;position:relative;display:block;width:100%;aspect-ratio:211/162;transition:transform .22s cubic-bezier(.22,.61,.36,1)}
-#wardrobe .wd-shell::before,#wardrobe .wd-shell::after{content:"";position:absolute;inset:0;background:center/100% 100% no-repeat}
-#wardrobe .wd-shell::after{background:none;-webkit-mask:center/100% 100% no-repeat;mask:center/100% 100% no-repeat;overflow:hidden}
+/* iOS Safari: a tapped shell vanished (blank image + label) for good. The tab used to run, at the moment of the tap, a transform WAAPI bounce on .wd-shell,
+   a CSS animation inside a mask-image + overflow:hidden child (the glint), a :active transform transition, and the shell itself carried container-type
+   containment and a mask-image pseudo. Safari drops the composited layer of such a stack when those animations end. Now the shell has NO mask, NO
+   containment and NO animation at tap time: selection only fades .wd-on and scales the arc; everything is plain, always-painted layers. */
+#wardrobe .wd-tab{container-type:inline-size}
+#wardrobe .wd-shell{position:relative;display:block;width:100%;aspect-ratio:211/162;opacity:1;visibility:visible}
+#wardrobe .wd-shell::before{content:"";position:absolute;inset:0;background:center/100% 100% no-repeat}
 #wardrobe.wd-ready .wd-shell::before{background-image:url(assets/shell.webp)}
-#wardrobe.wd-ready .wd-shell::after{-webkit-mask-image:url(assets/shell.webp);mask-image:url(assets/shell.webp)}
 #wardrobe .wd-shell .wd-on{position:absolute;inset:0;opacity:0;background:center/100% 100% no-repeat;transition:opacity .3s ease}
 #wardrobe.wd-ready .wd-shell .wd-on{background-image:url(assets/shell_on.webp)}
 #wardrobe .wd-tab[aria-selected="true"] .wd-on{opacity:1}
-#wardrobe .wd-tab:active .wd-shell{transform:scale(.955)}
-#wardrobe .wd-glint{position:absolute;inset:0;overflow:hidden;pointer-events:none;-webkit-mask:center/100% 100% no-repeat;mask:center/100% 100% no-repeat}
-#wardrobe.wd-ready .wd-glint{-webkit-mask-image:url(assets/shell.webp);mask-image:url(assets/shell.webp)}
-#wardrobe .wd-glint i{position:absolute;top:0;bottom:0;left:0;width:55%;transform:translate3d(-130%,0,0);opacity:0;
-  background:linear-gradient(100deg,rgba(255,255,255,0),rgba(255,251,240,.8),rgba(255,255,255,0))}
-#wardrobe .wd-tab.glint .wd-glint i{animation:wdGlint .85s cubic-bezier(.4,0,.2,1) 1}
-@keyframes wdGlint{0%{transform:translate3d(-130%,0,0);opacity:0}15%{opacity:1}100%{transform:translate3d(300%,0,0);opacity:0}}
 #wardrobe .wd-ic{position:absolute;left:50%;top:16.5%;height:34%;width:auto;transform:translateX(-50%);pointer-events:none}
 #wardrobe .wd-lab{position:absolute;left:0;right:0;top:59%;text-align:center;font-family:var(--serif);font-weight:600;text-transform:uppercase;
   font-size:min(max(.58rem,calc(24 * var(--u))),10.4cqw);letter-spacing:.12em;padding-left:.12em;line-height:1.1;white-space:nowrap;pointer-events:none}
@@ -104,9 +100,7 @@
 #wardrobe .wd-clip.sw-f{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 23.0769%,#000 100%);mask-image:linear-gradient(90deg,transparent 0,#000 23.0769%,#000 100%)}
 #wardrobe .wd-clip.sw-b{-webkit-mask-image:linear-gradient(90deg,#000 0,#000 76.9231%,transparent 100%);mask-image:linear-gradient(90deg,#000 0,#000 76.9231%,transparent 100%)}
 
-html.rm #wardrobe .wd-tab.glint .wd-glint i,#wardrobe.wd-rm .wd-tab.glint .wd-glint i{animation:none!important}
-html.rm #wardrobe .wd-arc,#wardrobe.wd-rm .wd-arc,#wardrobe.wd-rm .wd-shell,html.rm #wardrobe .wd-shell,html.rm #wardrobe .wd-shell .wd-on,#wardrobe.wd-rm .wd-shell .wd-on{transition:none!important}
+html.rm #wardrobe .wd-arc,#wardrobe.wd-rm .wd-arc,html.rm #wardrobe .wd-shell .wd-on,#wardrobe.wd-rm .wd-shell .wd-on{transition:none!important}
 @media (prefers-reduced-motion:reduce){
-  #wardrobe .wd-tab.glint .wd-glint i{animation:none!important}
-  #wardrobe .wd-arc,#wardrobe .wd-shell,#wardrobe .wd-shell .wd-on{transition:none!important}
+  #wardrobe .wd-arc,#wardrobe .wd-shell .wd-on{transition:none!important}
 }
