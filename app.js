@@ -638,6 +638,7 @@
     if (windOn && !plateLive) { plateLive = true; try { Wind.hold(false); Wind.deferUploads(false); Wind.rate(1); } catch (e) {} }
     reveal(); unlock(); $('intro').classList.add('gone'); $('cue').style.transition = 'opacity .8s'; $('cue').style.opacity = 1;
     var c = $('fxF'); if (c) c.getContext('2d').clearRect(0, 0, c.width, c.height);
+    if (opened) snd.music();   // reduced-motion / skipped openings never reach the 'music' cue; startMusic is idempotent
   }
   var watchdog = 0, baked = false, pendTimer = 0;
   // bake the whole timeline while the visitor is still looking at the closed envelope, so the tap itself only starts the clock
