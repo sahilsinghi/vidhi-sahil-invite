@@ -48,8 +48,9 @@
   function words(txt, c) {
     return esc(txt).split(' ').map(function (w) { return '<span class="cel-rise cel-w" style="--s:' + (c.n++) + '">' + w + '</span>'; }).join(' ');
   }
-  function glintsHTML() {
+  function glintsHTML(id) {
     var h = '';
+    if (id === 'haldi' || id === 'wedding') return h; // star glints only on Bhaat and Sangeet
     for (var g = 0; g < 16; g++) {
       var sz = 10 + Math.random() * 12;
       h += '<i class="cel-glint' + (g % 3 ? ' g' : '') + '" style="left:' + (3 + Math.random() * 92).toFixed(1) + '%;top:' + (2 + Math.random() * 58).toFixed(1) + '%;width:' + sz.toFixed(1) + 'px;height:' + sz.toFixed(1) + 'px"></i>';
@@ -65,7 +66,7 @@
     return '' +
       '<article class="cel-card" data-ev="' + e.id + '" data-charm="' + e.id + '" role="group" aria-roledescription="slide" aria-label="' + (i + 1) + ' of ' + N + ': ' + esc(e.title) + '">' +
         '<div class="cel-slide"><div class="cel-inner">' +
-        '<div class="cel-art"><div class="cel-pan"><div class="cel-kb"><img class="cel-img" alt="" width="1080" height="1280" decoding="async" data-src="' + BASE + 'assets/ev_' + e.id + '.webp"></div></div><div class="cel-fx" aria-hidden="true">' + glintsHTML() + '<i class="cel-sweep"></i></div></div>' +
+        '<div class="cel-art"><div class="cel-pan"><div class="cel-kb"><img class="cel-img" alt="" width="1080" height="1280" decoding="async" data-src="' + BASE + 'assets/ev_' + e.id + '.webp"></div></div><div class="cel-fx" aria-hidden="true">' + glintsHTML(e.id) + '<i class="cel-sweep"></i></div></div>' +
         '<div class="cel-body">' +
           '<p class="cel-date cel-rise" style="--s:' + sDate + '"><span class="cel-mon">' + e.mon + '</span><span class="cel-bar" aria-hidden="true"></span><span class="cel-day">' + e.day + '</span><span class="cel-bar" aria-hidden="true"></span><span class="cel-dow">' + e.dow + '</span></p>' +
           '<h3 class="cel-title" data-todo="event-title-font">' + tTitle + '</h3>' +
@@ -146,11 +147,11 @@
         ], { duration: d, delay: Math.random() * 2500, endDelay: Math.random() * 1500, iterations: Infinity, easing: 'ease-in-out' }));
       });
       L.push(q(k, '.cel-sweep').animate([
-        { transform: 'translate3d(-130%,0,0) skewX(-18deg)', opacity: 0 },
-        { transform: 'translate3d(-60%,0,0) skewX(-18deg)', opacity: 1, offset: .04 },
-        { transform: 'translate3d(260%,0,0) skewX(-18deg)', opacity: 1, offset: .26 },
-        { transform: 'translate3d(280%,0,0) skewX(-18deg)', opacity: 0, offset: .28 },
-        { transform: 'translate3d(280%,0,0) skewX(-18deg)', opacity: 0 }
+        { transform: 'translate3d(-390%,0,0) skewX(-18deg)', opacity: 0 },
+        { transform: 'translate3d(-180%,0,0) skewX(-18deg)', opacity: 1, offset: .04 },
+        { transform: 'translate3d(780%,0,0) skewX(-18deg)', opacity: 1, offset: .26 },
+        { transform: 'translate3d(840%,0,0) skewX(-18deg)', opacity: 0, offset: .28 },
+        { transform: 'translate3d(840%,0,0) skewX(-18deg)', opacity: 0 }
       ], { duration: 6000, delay: 1200, iterations: Infinity, easing: 'linear' }));
       return L;
     }

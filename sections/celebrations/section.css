@@ -224,8 +224,8 @@
 }
 #celebrations .cel-glint.g { background: #f0b83c; }
 #celebrations .cel-sweep {
-  position: absolute; top: -10%; bottom: -10%; left: 0; width: 42%; opacity: 0; pointer-events: none;
-  background: linear-gradient(105deg, rgba(255,255,255,0) 0%, rgba(255,246,220,.55) 50%, rgba(255,255,255,0) 100%);
+  position: absolute; top: -10%; bottom: -10%; left: 0; width: 14%; opacity: 0; pointer-events: none;
+  background: linear-gradient(105deg, rgba(255,255,255,0) 0%, rgba(255,246,220,.12) 25%, rgba(255,246,220,.38) 50%, rgba(255,246,220,.12) 75%, rgba(255,255,255,0) 100%);
 }
 html.rm #celebrations .cel-fx { display: none; }
 @media (prefers-reduced-motion: reduce) { #celebrations .cel-fx { display: none; } }
