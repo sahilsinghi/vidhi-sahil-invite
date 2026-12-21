@@ -23,7 +23,7 @@
 
   // ---------------------------------------------------------------- constants
   var SA = 293.66;                 // D4: reference tonic for the effects
-  var MUSIC_LEVEL = 0.3;           // background level (the track is mastered loud)
+  var MUSIC_LEVEL = 0.61;          // 0.3 * 10^((-8.5 - -14.6)/20): old track was -8.5 LUFS, the clean new master is -14.6 LUFS
   var CEIL = 0.72;                 // soft ceiling (about -2.9 dBFS)
   var KNEE = 0.55;                 // linear below this (about -5.2 dBFS)
 
