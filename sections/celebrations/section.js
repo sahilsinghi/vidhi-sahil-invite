@@ -37,6 +37,8 @@
       meal: 'Followed by dinner' }
   ]);
   var N = EVENTS.length;
+  // intro lines; a site variant with a different number of events gives its own (window.SITE.celebrationsSub)
+  var SUB = (window.SITE && window.SITE.celebrationsSub) || ['Four gatherings by the sea,', 'to celebrate love, family and forever.'];
 
   var CHEV_L = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M15 4.5 7.5 12l7.5 7.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   var CHEV_R = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="m9 4.5 7.5 7.5L9 19.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
@@ -85,7 +87,7 @@
         '<div class="cel-seam" aria-hidden="true"></div>' +
         '<header class="cel-head" data-reveal>' +
           '<h2 class="cel-h">The Celebrations</h2>' +
-          '<p class="cel-sub">Four gatherings by the sea,<br> to celebrate love, family and forever.</p>' +
+          '<p class="cel-sub">' + esc(SUB[0]) + '<br> ' + esc(SUB[1]) + '</p>' +
         '</header>' +
         '<div class="cel-car" role="region" aria-roledescription="carousel" aria-label="The Celebrations" data-reveal>' +
           '<div class="cel-track" tabindex="0">' + EVENTS.map(cardHTML).join('') + '</div>' +

@@ -48,6 +48,17 @@
 #wardrobe .wd-tab[aria-selected="true"] .wd-arc{transform:none;opacity:1;transition:transform .55s cubic-bezier(.22,.61,.36,1) .08s,opacity .2s ease .08s}
 #wardrobe .wd-tab:focus-visible{outline:3px solid var(--indigo);outline-offset:1px}
 
+/* more than four tabs (a site variant): rows of three, each shell and label the size it has in the four-tab row.
+   The track is a quarter of the row, as in the four-tab grid; on a screen so narrow that the four-tab row itself wraps to three
+   (quarter < 4.2rem) it is a third. clamp(a, (4.2rem - a) * 999, b) picks a while a >= 4.2rem and b below that. */
+#wardrobe .wd-tabs.wd-many{grid-template-columns:repeat(3,clamp(
+  calc((100% - 66 * var(--u)) / 4),
+  calc((4.2rem - (100% - 66 * var(--u)) / 4) * 999),
+  calc((100% - 44 * var(--u)) / 3)));justify-content:center}
+/* a two-line tab name: icon and words sit a little higher so the second line clears the shell's scalloped foot */
+#wardrobe .wd-two .wd-ic{top:12.5%;height:33%}
+#wardrobe .wd-two .wd-lab{top:48.5%;line-height:1.2}
+
 /* ---------- body: shared painted backdrop + panels ---------- */
 #wardrobe .wd-body{position:relative;width:100%;margin-top:calc(-2 * var(--u))}
 #wardrobe .wd-panels{position:relative;display:grid;touch-action:pan-y;-webkit-user-select:none;user-select:none}
@@ -63,6 +74,9 @@
 #wardrobe .wd-h.tight span{color:var(--wd-red);letter-spacing:.04em;margin-right:-.04em;font-weight:500}
 /* a long heading (Sangeet: The Velvet Soirée) keeps to one line between its rules: tight tracking, as in the design */
 #wardrobe .wd-h.long span{letter-spacing:.02em;margin-right:-.02em;font-size:max(1.2rem,calc(62 * var(--u)))}
+/* a very long heading still has its two rules, as in the design: smaller lettering, and the row may use almost the whole width */
+#wardrobe .wd-h.xlong{width:calc(1000 * var(--u));max-width:none;flex:none;gap:calc(20 * var(--u))}
+#wardrobe .wd-h.xlong span{letter-spacing:.02em;margin-right:-.02em;font-size:max(1rem,calc(52 * var(--u)))}
 #wardrobe .wd-kick{margin:calc(12 * var(--u)) 0 0;font-family:var(--serif);font-weight:600;color:var(--wd-sub);text-transform:uppercase;
   font-size:max(.68rem,calc(27 * var(--u)));letter-spacing:.22em;margin-right:-.22em;line-height:1.35;text-align:center;text-wrap:balance}
 #wardrobe .wd-txt{margin:calc(20 * var(--u)) 0 0;font-family:var(--serif);font-style:italic;font-weight:500;color:var(--wd-brown);
