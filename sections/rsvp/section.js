@@ -1,5 +1,5 @@
-/* Kindly RSVP: contact block (owner's latest image). Mounts into <section id="rsvp">.
-   Real HTML text only. No motion, no timers. */
+/* Sign-off and Kindly RSVP contact block (client's full-page design). Mounts into <section id="rsvp">.
+   Real HTML text only, every line centred. */
 (function(){
   // data-todo: confirm RSVP contact. The name and number live ONLY here, in one place.
   var CONTACT = {
@@ -18,10 +18,12 @@
     el.innerHTML =
       '<div class="rsvp-art" aria-hidden="true" data-reveal="fade" style="--rt:1.6s"></div>' +
       '<div class="rsvp-in">' +
-        '<h2 class="rsvp-h" data-sfx="slide-l" data-reveal="stagger" style="--rd:.35s">' + letters('Kindly RSVP') + '</h2>' +
-        '<p class="rsvp-line" data-sfx="slide-r" data-reveal="words" style="--rd:.95s">We can\'t wait to celebrate by the sea</p>' +
-        '<div class="rsvp-wavew" aria-hidden="true" data-parallax="0.1"><div class="rsvp-wave" data-reveal="fade" style="--rd:1.3s;--rt:1.8s"><canvas class="rsvp-breeze"></canvas></div></div>' +
-        '<div class="rsvp-contact" data-todo="confirm RSVP contact" data-reveal style="--rd:1.7s">' +
+        '<p class="rsvp-line" data-reveal="words" style="--rd:.1s">We can\'t wait to celebrate by the sea!</p>' +
+        '<p class="rsvp-love" data-reveal style="--rd:.5s">With love,</p>' +
+        '<p class="rsvp-fam" data-reveal="words" style="--rd:.7s">Agarwal &amp; Sawlani Families</p>' +
+        '<div class="rsvp-wavew" aria-hidden="true" data-parallax="0.02" data-sfx="grow"><div class="rsvp-wave" data-reveal="fade" style="--rd:1.1s;--rt:1.8s"><canvas class="rsvp-breeze"></canvas></div></div>' +
+        '<h2 class="rsvp-h" data-reveal="stagger" style="--rd:1.2s">' + letters('Kindly RSVP') + '</h2>' +
+        '<div class="rsvp-contact" data-todo="confirm RSVP contact" data-reveal style="--rd:1.6s">' +
           '<p class="rsvp-name">' + CONTACT.name + '</p>' +
           '<p class="rsvp-num"><a href="tel:' + CONTACT.tel + '" aria-label="Call ' + CONTACT.name + ' on ' + CONTACT.phone + '">' + '<span class="rsvp-ph">' + CONTACT.phone + '</span></a></p>' +
         '</div>' +
@@ -29,8 +31,8 @@
     breeze(el.querySelector('.rsvp-wave'));
   }
 
-  /* Breeze: thin blue crescent gust lines that swoosh (draw on from the head, then the tail retracts).
-     One small 2D canvas, drawn only while on screen and the tab is visible; no libraries. */
+  /* Breeze: a soft resting wave (the design's stroke) with thin blue gust lines that swoosh over it (draw on from the head, then the tail retracts).
+     Under reduced motion only the resting wave is painted. One small 2D canvas, drawn only while on screen and the tab is visible; no libraries. */
   function breeze(box) {
     var cv = box && box.querySelector('canvas');
     if (!cv || !cv.getContext) return;
@@ -59,8 +61,8 @@
       var n = R() < .4 ? 1 : (R() < .6 ? 2 : 3), room = 3 - streaks.length;
       if (room < n) n = room;
       if (n < 1) return false;
-      var len = rr(.45, .7) * W, cx = Math.min(W - len / 2 - 2, Math.max(len / 2 + 2, rr(.3, .7) * W)), cy = rr(.34, .66) * H,
-          ang = rr(-.28, .06), bow = rr(.07, .2) * (R() < .8 ? 1 : -1),
+      var len = rr(.55, .8) * W, cx = rr(.47, .53) * W, cy = rr(.42, .58) * H,
+          ang = rr(-.07, .01), bow = rr(.04, .09) * (R() < .8 ? 1 : -1),
           d1 = rr(.35, .6), d2 = rr(.3, .5);
       for (var i = 0; i < n; i++) {
         var off = (i - (n - 1) / 2) * rr(.1, .15) * H * 1.3;
@@ -68,11 +70,25 @@
       }
       return true;
     }
-    function pt(s, k) { var u = 1 - k; return [u * u * s.ax + 2 * u * k * s.qx + k * k * s.bx, u * u * s.ay + 2 * u * k * s.qy + k * k * s.by]; }
+    function pt(s, k) {
+      var u = 1 - k;
+      if (s.c) return [0, 1].map(function (j) { return u * u * u * s.c[0][j] + 3 * u * u * k * s.c[1][j] + 3 * u * k * k * s.c[2][j] + k * k * k * s.c[3][j]; });
+      return [u * u * s.ax + 2 * u * k * s.qx + k * k * s.bx, u * u * s.ay + 2 * u * k * s.qy + k * k * s.by];
+    }
+    // the resting wave: two tapered S-curves in canvas fractions [width px, alpha, four Bezier points]
+    var WAVE = [[3.6, 1,  [.08, .68], [.36, .10], [.58, .84], [.90, .52]],
+                [2.0, .6, [.14, .66], [.40, .40], [.66, .92], [.94, .50]]];
+    function rest(alpha) {
+      WAVE.forEach(function (v) {
+        ctx.globalAlpha = alpha * v[1];
+        paint({ c: v.slice(2).map(function (p) { return [p[0] * W, p[1] * H]; }), w: v[0] * W / 180 }, 0, 1);
+      });
+      ctx.globalAlpha = 1;
+    }
 
     function paint(s, t0, t1) {
       if (t1 - t0 < .02) return;
-      var N = 22, L = [], Rr = [], i, k, p, p2, nx, ny, d, w, mw = Math.max(3.4, Math.min(6.4, s.len * .042)) * (t1 - t0 > .5 ? 1 : .85);
+      var N = 22, L = [], Rr = [], i, k, p, p2, nx, ny, d, w, mw = s.w || Math.max(2.4, Math.min(4.6, s.len * .032)) * (t1 - t0 > .5 ? 1 : .85);
       for (i = 0; i <= N; i++) {
         k = t0 + (t1 - t0) * i / N; p = pt(s, k); p2 = pt(s, Math.min(1, k + .01)); var p0 = pt(s, Math.max(0, k - .01));
         nx = -(p2[1] - p0[1]); ny = p2[0] - p0[0]; d = Math.sqrt(nx * nx + ny * ny) || 1; nx /= d; ny /= d;
@@ -89,6 +105,7 @@
     function ease(x) { x = x < 0 ? 0 : x > 1 ? 1 : x; return 1 - Math.pow(1 - x, 3); }
     function draw() {
       ctx.clearRect(0, 0, W, H);
+      rest(.55);
       streaks.forEach(function (s) {
         if (s.age < 0) return;
         var head = ease(s.age / s.d1), ts = s.age - s.d1 * .7 - s.hold, tail = ts > 0 ? Math.pow(Math.min(1, ts / s.d2), 1.6) : 0;
@@ -110,17 +127,15 @@
       raf = requestAnimationFrame(frame);
     }
     function go() { if (!raf && onScreen && !document.hidden) { last = performance.now(); raf = requestAnimationFrame(frame); } }
-    function still() {   // reduced motion: a composed static set of three streaks
+    function still() {   // reduced motion: the resting wave alone
       size();
-      var a = [[.5, .3, .74, -.1, .15], [.42, .56, .58, -.12, .13], [.6, .74, .45, -.06, .1]];
-      streaks = a.map(function (v) { return make(v[0] * W, v[1] * H, v[2] * W, v[3], v[4], 0, 1, 1); });
       ctx.clearRect(0, 0, W, H);
-      streaks.forEach(function (s) { paint(s, 0, 1); });
+      rest(.9);
     }
 
     if (rm) { still(); if (window.ResizeObserver) new ResizeObserver(still).observe(cv); return; }
-    size();
-    if (window.ResizeObserver) new ResizeObserver(function () { size(); }).observe(cv);
+    size(); draw();
+    if (window.ResizeObserver) new ResizeObserver(function () { size(); draw(); }).observe(cv);
     if ('IntersectionObserver' in window) {
       new IntersectionObserver(function (en) { onScreen = en[en.length - 1].isIntersecting; if (onScreen) { if (!streaks.length && nextGust > clock + .25) nextGust = clock + .12; go(); } }).observe(box);
     } else { onScreen = true; go(); }

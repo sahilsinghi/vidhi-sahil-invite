@@ -61,6 +61,8 @@
 #wardrobe .wd-h span{flex:0 1 auto;font-family:var(--serif);font-weight:500;color:var(--wd-olive);text-transform:uppercase;
   font-size:max(1.2rem,calc(64 * var(--u)));letter-spacing:.22em;margin-right:-.22em;line-height:1.15;text-align:center;text-wrap:balance}
 #wardrobe .wd-h.tight span{color:var(--wd-red);letter-spacing:.04em;margin-right:-.04em;font-weight:500}
+/* a long heading (Sangeet: The Velvet Soirée) keeps to one line between its rules: tight tracking, as in the design */
+#wardrobe .wd-h.long span{letter-spacing:.02em;margin-right:-.02em;font-size:max(1.2rem,calc(62 * var(--u)))}
 #wardrobe .wd-kick{margin:calc(12 * var(--u)) 0 0;font-family:var(--serif);font-weight:600;color:var(--wd-sub);text-transform:uppercase;
   font-size:max(.68rem,calc(27 * var(--u)));letter-spacing:.22em;margin-right:-.22em;line-height:1.35;text-align:center;text-wrap:balance}
 #wardrobe .wd-txt{margin:calc(20 * var(--u)) 0 0;font-family:var(--serif);font-style:italic;font-weight:500;color:var(--wd-brown);

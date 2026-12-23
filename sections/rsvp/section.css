@@ -1,29 +1,31 @@
-/* Kindly RSVP. All sizes in design px (1u = --u), floored in rem so user text size is honoured. */
+/* Sign-off and Kindly RSVP. All sizes in design px (1u = --u), floored in rem so user text size is honoured. */
 #rsvp.rsvp-sec{background:#ecf4fc;position:relative}
 #rsvp .rsvp-art{position:absolute;left:0;right:0;top:0;width:100%;aspect-ratio:1080/380;
   background:url(assets/rsvp_top.webp) center top/100% 100% no-repeat;pointer-events:none}
 #rsvp .rsvp-in{position:relative;display:flex;flex-direction:column;align-items:center;
-  padding:calc(150 * var(--u)) calc(70 * var(--u)) calc(30 * var(--u));container-type:inline-size}
-
-#rsvp .rsvp-h{font-family:var(--caps);font-weight:500;color:var(--olive);text-transform:uppercase;margin:0;
-  font-size:min(max(1.05rem,calc(70 * var(--u))),7.6cqw);letter-spacing:.16em;text-indent:.16em;line-height:1.2;white-space:nowrap}
-/* "Kindly RSVP" never splits inside a word: one line always, and the size is capped to the column width (cqw) so bigger user text just shrinks it to fit */
-#rsvp .rsvp-line{font-family:'Cardo','Cormorant Garamond',Georgia,'Times New Roman',serif;font-weight:400;color:var(--brown);
-  margin:calc(16 * var(--u)) 0 0;font-size:max(1rem,calc(42 * var(--u)));line-height:1.35;text-wrap:balance}
-#rsvp .rsvp-contact{margin-top:calc(50 * var(--u));display:flex;flex-direction:column;align-items:center;
-  font-family:'Cardo','Cormorant Garamond',Georgia,'Times New Roman',serif;color:var(--olive)}
-#rsvp .rsvp-name{margin:0;font-weight:700;font-size:max(1.1rem,calc(54 * var(--u)));line-height:1.25;letter-spacing:.005em}
-#rsvp .rsvp-num{margin:calc(-6 * var(--u)) 0 0;font-size:max(1.15rem,calc(54 * var(--u)));line-height:1.2;
+  padding:calc(96 * var(--u)) calc(40 * var(--u)) calc(8 * var(--u));container-type:inline-size}
+#rsvp .rsvp-in p,#rsvp .rsvp-h{font-family:'Cardo','Cormorant Garamond',Georgia,'Times New Roman',serif;line-height:1.25;text-wrap:balance}
+#rsvp .rsvp-line{font-weight:400;color:var(--brown);margin:0;font-size:max(.875rem,calc(39 * var(--u)))}
+#rsvp .rsvp-love{font-style:italic;font-weight:400;color:var(--brown);margin:calc(44 * var(--u)) 0 0;font-size:max(1.25rem,calc(57 * var(--u)))}
+/* one line always: the size is capped to the column width (cqw) so bigger user text just shrinks it to fit */
+#rsvp .rsvp-fam{font-weight:400;color:var(--olive);text-transform:uppercase;margin:calc(-4 * var(--u)) 0 0;
+  font-size:min(max(1.15rem,calc(55 * var(--u))),6cqw)}
+/* decorative breeze wave between the families and the heading */
+#rsvp .rsvp-wavew{margin-top:calc(52 * var(--u));width:calc(430 * var(--u));min-width:150px;max-width:90%}
+#rsvp .rsvp-wave{position:relative;width:100%;aspect-ratio:430/52}
+#rsvp .rsvp-breeze{position:absolute;left:-10%;width:120%;top:-30%;height:160%;display:block;pointer-events:none}
+/* "Kindly RSVP" never splits inside a word. The left padding balances the tracking after the last letter, so it centres exactly */
+#rsvp .rsvp-h{font-weight:400;color:var(--olive);text-transform:uppercase;margin:calc(40 * var(--u)) 0 0;
+  font-size:min(max(1.1rem,calc(52 * var(--u))),7cqw);letter-spacing:.34em;padding-left:.34em;white-space:nowrap}
+#rsvp .rsvp-contact{margin-top:calc(20 * var(--u));display:flex;flex-direction:column;align-items:center;color:var(--olive)}
+#rsvp .rsvp-name{margin:0;font-weight:700;font-size:max(1.05rem,calc(48 * var(--u)))}
+/* the 48px tap target overlaps the margin above, so the number sits as close as in the design */
+#rsvp .rsvp-num{margin:calc(42 * var(--u) - 24px) 0 0;font-size:max(1rem,calc(46 * var(--u)));
   font-variant-numeric:lining-nums tabular-nums}
 #rsvp .rsvp-num a{color:var(--olive);display:inline-flex;align-items:center;justify-content:center;min-height:48px;min-width:48px;
   padding:0 .35em;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em;
   text-decoration-color:rgba(184,147,74,.3);transition:text-decoration-color .25s,color .25s;-webkit-tap-highlight-color:rgba(85,96,23,.12)}
 #rsvp .rsvp-num a:hover,#rsvp .rsvp-num a:focus-visible{text-decoration-color:var(--gold);color:#3f4811}
-#rsvp .rsvp-wavew{margin-top:calc(40 * var(--u));width:calc(344 * var(--u));min-width:150px;max-width:90%}
-#rsvp .rsvp-wave{position:relative;width:100%;aspect-ratio:357/51}
-/* decorative breeze canvas: same centre as the old wave, a little wider and taller so the gusts can travel (empty margin only, clear of the text) */
-#rsvp .rsvp-breeze{position:absolute;left:-18%;width:136%;top:-70%;height:240%;display:block;pointer-events:none}
-
 /* heading letters rise in turn (reveal.js sets --i on each letter) */
 #rsvp .rsvp-h>span{display:inline-block;transition-delay:calc(var(--rd,0s) + var(--i,0) * .06s)}
 /* gold underline sweeps in once, then one soft shimmer passes over the number */

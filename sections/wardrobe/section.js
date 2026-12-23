@@ -10,14 +10,14 @@
       lines:['Think vibrant Rajasthani hues, mirror work','and all things traditionally festive.'],
       pal:['pink','gold','orange','magenta','teal'],
       alt:'Bhaat outfits, two couples on the beach: a woman in an emerald green embroidered lehenga with a sheer dupatta and a silver potli bag beside a man in a yellow kurta with cream trousers; a woman in a dusty pink saree holding a small brass thali beside a man in a pink sherwani with cream trousers.' },
-    { id:'sangeet', tab:'Sangeet', h:'Sangeeth', sub:'An Indo-Western Soir\u00e9e',
-      lines:['Think vibrant Rajasthani hues, mirror work','and all things traditionally festive.'], todo:'sangeet-outfit-line',
+    { id:'sangeet', tab:'Sangeet', h:'The Velvet Soir\u00e9e', sub:'An Indo-Western Soir\u00e9e', long:true,
+      lines:['A little sparkle, a little rhythm \u2014','dress to dance the night away.'],
       pal:['plum','purple','lilac','dusty pink','charcoal'],   /* data-todo sangeet-palette: blueprint says "pink, red"; the art shows these five */
       alt:'Sangeet outfits, two couples on the beach: a man in a black tuxedo with a bow tie beside a woman in a bronze sequinned saree gown; a woman in a red sequinned gown holding a cocktail beside a man in a navy embroidered sherwani.' },
     { id:'haldi', tab:'Haldi', h:'Haldi', sub:'A Sun-Kissed Beach Celebration',
       lines:['Keep it light, breezy & carefree. Think sunny','yellows, soft blues and easy morning pastels.'],
       pal:['yellow','cream','pale blue','mint','ivory'],
-      alt:'Haldi outfits, two couples on the beach: a woman in sunglasses and a cream draped top with trousers beside a man in a pink blazer and beige trousers; a man in a white shirt and trousers beside a woman in a green embroidered saree.' },
+      alt:'Haldi outfits, two couples on the beach: a woman in a sage green embroidered sheer kurta set with sunglasses and a cream handbag beside a man in a light blue kurta with cream trousers holding a brass bowl of haldi; a woman in a yellow embroidered sharara with a dupatta and a gold potli beside a man in an orange kurta with cream trousers sprinkling pink rose petals from a brass bowl.' },
     { id:'wedding', tab:'Wedding', h:'Wedding', sub:'A Timeless Tradition', tight:true,
       lines:['Celebrate in timeless elegance.','Think ivory, soft pastels and traditional finery.'],
       pal:['ivory','gold','blush','sage','powder blue'],
@@ -41,7 +41,7 @@
       var txt = e.lines.map(function(l){ return e.lines.length > 1 ? '<span>' + words(l) + '</span>' : words(l); }).join('');
       var sw = e.pal.map(function(){ return '<b></b>'; }).join('');
       return '<div class="wd-panel' + (on ? ' is-on' : '') + '" role="tabpanel" id="wd-panel-' + e.id + '" aria-labelledby="wd-tab-' + e.id + '" data-i="' + i + '"' + (on ? '' : ' inert') + '>' +
-        '<div class="wd-copy"><h3 class="wd-h' + (e.tight ? ' tight' : '') + '"><i aria-hidden="true"></i><span>' + words(e.h) + '</span><i aria-hidden="true"></i></h3>' +
+        '<div class="wd-copy"><h3 class="wd-h' + (e.tight ? ' tight' : '') + (e.long ? ' long' : '') + '"><i aria-hidden="true"></i><span>' + words(e.h) + '</span><i aria-hidden="true"></i></h3>' +
         '<p class="wd-kick">' + words(e.sub) + '</p>' +
         '<p class="wd-txt"' + (e.todo ? ' data-todo="' + e.todo + '"' : '') + '>' + txt + '</p>' +
         '<div class="wd-sw" role="img" aria-label="Colour palette: ' + esc(e.pal.join(', ')) + '" style="--sw:url(' + BASE + 'sw_' + e.id + '.webp)">' + sw + '</div></div>' +
