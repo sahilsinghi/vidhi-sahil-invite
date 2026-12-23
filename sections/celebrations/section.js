@@ -1,4 +1,4 @@
-/* The Celebrations: heading block + swipe carousel of four event cards.
+/* The Celebrations: heading block + swipe carousel of event cards (four; more on the family site).
    Registers with VWS (sections/_shared/shared.js). All text is real HTML.
    Native scroll-snap does the swiping; JS only syncs arrows, ARIA, lazy loading and a gentle parallax. */
 (function () {
@@ -13,7 +13,8 @@
 
   // Names, themes and venues are the client's confirmed wording (spelling kept letter for letter).
   // `todo` keys mark anything the client has not confirmed (time/meal only now; venues are confirmed).
-  var EVENTS = [
+  // a site variant may add events in front (window.SITE, see site-config.js); the main site adds none
+  var EVENTS = ((window.SITE && window.SITE.extraEvents) || []).concat([
     { id: 'bhaat', mon: 'JAN', day: '27', dow: 'WED', title: 'Bhaat',
       tag: 'Gulaabi Chowk',
       time: 'Bhaat followed by Mehendi 11:00 am onwards',
@@ -34,7 +35,7 @@
       time: '5:00 pm onwards',
       venue: 'Beach Lawn',
       meal: 'Followed by dinner' }
-  ];
+  ]);
   var N = EVENTS.length;
 
   var CHEV_L = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M15 4.5 7.5 12l7.5 7.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
@@ -47,12 +48,12 @@
   function words(txt, c) {
     return esc(txt).split(' ').map(function (w) { return '<span class="cel-rise cel-w" style="--s:' + (c.n++) + '">' + w + '</span>'; }).join(' ');
   }
-  function glintsHTML(id) {
-    var h = '';
-    if (id === 'haldi' || id === 'wedding') return h; // star glints only on Bhaat and Sangeet
+  function glintsHTML(id, box) {
+    var h = '', b = box || { x: 3, w: 92, y: 2, h: 58 };   // % of the picture the glints fall in
+    if (id === 'haldi' || id === 'wedding') return h; // no star glints on these two
     for (var g = 0; g < 16; g++) {
       var sz = 10 + Math.random() * 12;
-      h += '<i class="cel-glint' + (g % 3 ? ' g' : '') + '" style="left:' + (3 + Math.random() * 92).toFixed(1) + '%;top:' + (2 + Math.random() * 58).toFixed(1) + '%;width:' + sz.toFixed(1) + 'px;height:' + sz.toFixed(1) + 'px"></i>';
+      h += '<i class="cel-glint' + (g % 3 ? ' g' : '') + '" style="left:' + (b.x + Math.random() * b.w).toFixed(1) + '%;top:' + (b.y + Math.random() * b.h).toFixed(1) + '%;width:' + sz.toFixed(1) + 'px;height:' + sz.toFixed(1) + 'px"></i>';
     }
     return h;
   }
@@ -63,12 +64,12 @@
     var sOrn = c.n++;
     var tTime = words(e.time, c), sVenue = c.n++, tMeal = words(e.meal, c);
     return '' +
-      '<article class="cel-card" data-ev="' + e.id + '" data-charm="' + e.id + '" role="group" aria-roledescription="slide" aria-label="' + (i + 1) + ' of ' + N + ': ' + esc(e.title) + '">' +
+      '<article class="cel-card" data-ev="' + e.id + '" data-charm="' + e.id + '" role="group" aria-roledescription="slide" aria-label="' + (i + 1) + ' of ' + N + ': ' + esc(e.title) + '"' + (e.color ? ' style="--ev:' + e.color + ';--c-body:' + e.ink + '"' : '') + '>' +
         '<div class="cel-slide"><div class="cel-inner">' +
-        '<div class="cel-art"><div class="cel-pan"><div class="cel-kb"><img class="cel-img" alt="" width="1080" height="1280" decoding="async" data-src="' + BASE + 'assets/ev_' + e.id + '.webp"></div></div><div class="cel-fx" aria-hidden="true">' + glintsHTML(e.id) + '<i class="cel-sweep"></i></div></div>' +
+        '<div class="cel-art"><div class="cel-pan"><div class="cel-kb"><img class="cel-img" alt="" width="1080" height="1280" decoding="async" data-src="' + BASE + 'assets/ev_' + e.id + '.webp"></div></div><div class="cel-fx" aria-hidden="true">' + glintsHTML(e.id, e.glints) + '<i class="cel-sweep"></i></div></div>' +
         '<div class="cel-body">' +
           '<p class="cel-date cel-rise" style="--s:' + sDate + '"><span class="cel-mon">' + e.mon + '</span><span class="cel-bar" aria-hidden="true"></span><span class="cel-day">' + e.day + '</span><span class="cel-bar" aria-hidden="true"></span><span class="cel-dow">' + e.dow + '</span></p>' +
-          '<h3 class="cel-title" data-todo="event-title-font">' + tTitle + '</h3>' +
+          '<h3 class="cel-title" data-todo="event-title-font"' + (e.titleSize ? ' style="font-size:' + e.titleSize + '"' : '') + '>' + tTitle + '</h3>' +
           '<p class="cel-tag">' + tTag + '</p>' +
           '<img class="cel-orn cel-rise" style="--s:' + sOrn + '" src="' + BASE + 'assets/orn_floral.webp" alt="" width="97" height="47" decoding="async">' +
           '<p class="cel-time">' + todo(e.timeTodo, tTime) + '</p>' +
@@ -80,7 +81,7 @@
 
   function mount(el) {
     el.innerHTML =
-      '<div class="cel" data-ev="bhaat">' +
+      '<div class="cel" data-ev="' + EVENTS[0].id + '">' +
         '<div class="cel-seam" aria-hidden="true"></div>' +
         '<header class="cel-head" data-reveal>' +
           '<h2 class="cel-h">The Celebrations</h2>' +

@@ -65,7 +65,7 @@
         '<div class="dst-resort" data-sfx="wipe" data-reveal="zoom" style="--rt:1.6s" aria-hidden="true"><img data-src="' + BASE + 'assets/dest_resort.webp" alt="" width="1080" height="961" decoding="async">' +
           '<div class="dst-fx">' + fxHtml() + '</div></div>' +
       '</div>' +
-      '<footer class="dst-foot"><p data-reveal="words" style="--rd:.15s">Designed by Pixels By Prachi</p></footer>';
+      '<footer class="dst-foot"><p data-reveal="words" style="--rd:.15s">Designed by <a href="https://www.instagram.com/pixelsbyprachi/" target="_blank" rel="noopener">Pixels By Prachi</a></p></footer>';
   }
 
   function onOpen(el){
