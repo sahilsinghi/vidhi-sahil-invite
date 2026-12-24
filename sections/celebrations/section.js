@@ -19,7 +19,7 @@
       tag: 'Gulaabi Chowk',
       time: 'Bhaat followed by Mehendi 11:00 am onwards',
       venue: 'Vaibhava Lawn',
-      meal: 'Followed by dinner', mealTodo: 'bhaat-meal' },
+      meal: 'Followed by lunch', mealTodo: 'bhaat-meal' },
     { id: 'sangeet', mon: 'JAN', day: '27', dow: 'WED', title: 'Sangeet',
       tag: 'The Velvet Soirée',
       time: '7:00 pm onwards',
